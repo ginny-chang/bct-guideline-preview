@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLIR · Seamless Connectivity for Your Specialized Sensors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:    #008275;
+      --primary-dim:#00574d;
+      --graph:      #3BE8D3;
+      --hi-line:    #F25F21;
+      --lo-line:    #F8C527;
+      --error:      #EFB155;
+      --bg:         #1E1E1E;
+      --bg2:        #262626;
+      --bg3:        #2F2F2F;
+      --bd:         rgba(255,255,255,0.07);
+      --sec:        #546869;
+      --muted:      #899595;
+      --text:       #FFFFFF;
+      --ff:         'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif;
+      --nav-bg:     rgba(4,5,13,0.6);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--ff);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── BCT NAV ─── */
+    nav {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 80px); max-width: 1320px;
+      height: 64px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 50px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 8px 0 24px;
+      z-index: 200;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    nav.scrolled { border-color: rgba(255,255,255,0.1); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.45);
+      text-decoration: none; padding: 8px 16px; border-radius: 50px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .nav-work-wrap { position: relative; }
+    .nav-work-btn {
+      font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 500;
+      color: rgba(255,255,255,0.45); background: none; border: none; cursor: pointer;
+      padding: 8px 16px; border-radius: 50px;
+      display: flex; align-items: center; gap: 5px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-work-btn svg { transition: transform 0.2s; }
+    .nav-work-wrap:hover .nav-work-btn,
+    .nav-work-wrap.open .nav-work-btn { color: #fff; background: rgba(255,255,255,0.05); }
+    .nav-work-wrap:hover .nav-work-btn svg,
+    .nav-work-wrap.open .nav-work-btn svg { transform: rotate(180deg); }
+    .nav-dropdown {
+      position: absolute; top: 100%;
+      left: 50%; transform: translateX(-50%) translateY(-4px);
+      background: var(--nav-bg);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 18px 0 8px; min-width: 190px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+      z-index: 300;
+    }
+    .nav-work-wrap:hover .nav-dropdown,
+    .nav-work-wrap.open .nav-dropdown {
+      opacity: 1; visibility: visible; pointer-events: all;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-dropdown a {
+      display: block; text-align: center; padding: 13px 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.45);
+      text-decoration: none; white-space: nowrap;
+      transition: color 0.15s, background 0.15s;
+      border-radius: 10px; margin: 0 6px;
+    }
+    .nav-dropdown a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .nav-dropdown a.current { color: #FFFFFF; }
+    .nav-btn {
+      display: inline-flex; align-items: center;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff; font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 14px;
+      padding: 10px 24px; border-radius: 50px; border: none;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 0 24px rgba(37,99,235,0.35);
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .nav-btn:hover { box-shadow: 0 0 40px rgba(37,99,235,0.55); transform: scale(1.03); }
+
+    /* ─── REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(.22,.68,0,1), transform 0.7s cubic-bezier(.22,.68,0,1);
+    }
+    .reveal.on { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      padding-top: 76px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 50% at 72% 55%, rgba(0,130,117,0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 30% 30% at 20% 80%, rgba(59,232,211,0.04) 0%, transparent 60%);
+    }
+    .hero-left {
+      padding: 100px 64px 100px 100px;
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 26px;
+    }
+    .label {
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--graph);
+    }
+    .hero-h1 {
+      font-size: clamp(2.6rem, 3.4vw, 3.6rem);
+      font-weight: 800; line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .hero-h1 .accent { color: var(--graph); }
+    .hero-sub {
+      font-size: 1rem; font-weight: 400;
+      color: var(--muted); line-height: 1.75;
+      max-width: 46ch;
+    }
+    .hero-chips {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 4px;
+    }
+    .chip {
+      padding: 5px 14px;
+      border: 1px solid rgba(59,232,211,0.22);
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--graph);
+    }
+
+    .hero-right {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      height: 100vh;
+      perspective: 1200px;
+      cursor: none;
+    }
+
+    /* ─── DEVICE IMAGE ─── */
+    .device-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      padding: 0 20px;
+      transform-style: preserve-3d;
+    }
+    .device-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 40px 80px rgba(0,0,0,0.7));
+      animation: float 5s ease-in-out infinite;
+      transform-origin: center center;
+      transition: filter 0.3s ease;
+      will-change: transform;
+    }
+    .device-wrap:hover .device-img {
+      filter: drop-shadow(0 40px 80px rgba(0,0,0,0.7)) drop-shadow(0 0 40px rgba(59,232,211,0.15));
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0px);   }
+      50%      { transform: translateY(-14px); }
+    }
+
+    /* ─── CUSTOM CURSOR ─── */
+    .cursor-dot {
+      position: fixed; pointer-events: none; z-index: 9999;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--graph);
+      transform: translate(-50%,-50%);
+      transition: opacity 0.2s, transform 0.15s;
+      opacity: 0;
+    }
+    .cursor-ring {
+      position: fixed; pointer-events: none; z-index: 9998;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1.5px solid rgba(59,232,211,0.6);
+      transform: translate(-50%,-50%);
+      transition: width 0.25s, height 0.25s, opacity 0.2s, border-color 0.2s;
+      opacity: 0;
+    }
+    .cursor-dot.active   { opacity: 1; }
+    .cursor-ring.active  { opacity: 1; }
+    .cursor-ring.hover   { width: 56px; height: 56px; border-color: rgba(59,232,211,1); }
+
+    /* ─── HERO DEVICE GLOW ─── */
+    .hero-device-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,130,117,0.22) 0%, rgba(59,232,211,0.08) 45%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.8s cubic-bezier(.22,.68,0,1), opacity 0.8s;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-right:hover .hero-device-glow {
+      transform: translate(-50%, -50%) scale(1.55);
+      opacity: 1;
+    }
+
+    /* ─── CHART SVG ─── */
+    .ch { width: 100%; display: block; }
+
+    /* ─── SECTION / CONTAINER ─── */
+    .section { padding: 100px 0; }
+    .wrap { max-width: 1440px; margin: 0 auto; padding: 0 100px; }
+    .divider { height: 1px; background: var(--bd); }
+
+    .sec-label {
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--graph); margin-bottom: 14px;
+    }
+    .sec-h2 {
+      font-size: clamp(2rem, 2.8vw, 2.9rem);
+      font-weight: 800; letter-spacing: -0.025em; line-height: 1.1;
+    }
+
+    /* ─── MISSION ─── */
+    .mission-head { margin-bottom: 56px; }
+    .mission-head .sec-h2 { max-width: 22ch; margin-bottom: 18px; text-align: center; margin-left: auto; margin-right: auto; }
+    .mission-intro {
+      font-size: 0.97rem; color: var(--muted);
+      line-height: 1.75; max-width: 54ch;
+    }
+    .mission-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 2px;
+    }
+    .m-card {
+      position: relative; overflow: hidden;
+      min-height: 380px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 32px;
+      cursor: default;
+    }
+    .m-card-bg {
+      position: absolute; inset: 0;
+      transition: transform 0.55s cubic-bezier(.22,.68,0,1);
+    }
+    .m-card:hover .m-card-bg { transform: scale(1.04); }
+    .m-card-ov {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top,
+        rgba(0,0,0,0.88) 0%,
+        rgba(0,0,0,0.45) 55%,
+        rgba(0,0,0,0.15) 100%);
+    }
+    .m-card-1 .m-card-bg {
+      background-image: url('FLIR Image/Monitor.webp');
+      background-size: cover; background-position: center;
+      opacity: 0.45;
+    }
+    .m-card-2 .m-card-bg {
+      background-image: url('FLIR Image/Capture Data.webp');
+      background-size: cover; background-position: center;
+      opacity: 0.45;
+    }
+
+    /* subtle grid texture */
+    .m-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(59,232,211,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,232,211,0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .m-card-ico {
+      position: absolute; top: 28px; right: 28px; z-index: 2;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(59,232,211,0.28);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .m-card-ico svg { width: 18px; height: 18px; color: var(--graph); }
+    .m-card-body { position: relative; z-index: 2; }
+    .m-card-num {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--graph); margin-bottom: 10px;
+    }
+    .m-card-title {
+      font-size: 1.22rem; font-weight: 700;
+      line-height: 1.25; margin-bottom: 11px;
+    }
+    .m-card-desc {
+      font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.68;
+    }
+
+    /* ─── SERVICE CONCEPT ─── */
+    .service { position: relative; overflow: hidden; }
+    .service-bg {
+      position: absolute; inset: 0;
+      background-image: url('FLIR Image/BG.webp');
+      background-size: cover; background-position: center;
+      opacity: 0.18;
+      filter: blur(0px);
+      animation: bgBlurPulse 8s ease-in-out infinite;
+      pointer-events: none; z-index: 0;
+    }
+    @keyframes bgBlurPulse {
+      0%,100% { filter: blur(0px);   opacity: 0.18; }
+      50%      { filter: blur(6px);  opacity: 0.28; }
+    }
+    .service-head { margin-bottom: 64px; position: relative; z-index: 2; }
+    .pill {
+      position: relative; z-index: 2;
+      border: 1px solid rgba(59,232,211,0.22);
+      border-radius: 999px;
+      padding: 80px 96px;
+      max-width: 940px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 48px 1fr;
+      gap: 0; align-items: center;
+      background: rgba(10,20,18,0.5);
+      backdrop-filter: blur(4px);
+      transition: border-color 0.4s, box-shadow 0.4s;
+      cursor: default;
+    }
+    .pill.stroke-hover {
+      border-color: rgba(239,177,85,0.75);
+      box-shadow: 0 0 0 3px rgba(239,177,85,0.12), 0 0 28px rgba(239,177,85,0.18);
+    }
+    .pill > div { padding: 24px; }
+    .pill-item-title {
+      font-size: 1.28rem; font-weight: 700;
+      line-height: 1.28; margin-bottom: 16px;
+    }
+    .pill-item-title.teal  { color: var(--graph); }
+    .pill-item-title.amber { color: var(--lo-line); }
+    .pill-item-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.72; }
+    .pill-sep {
+      display: flex; flex-direction: column; align-items: center; gap: 0;
+      position: relative;
+    }
+    .pill-sep::before, .pill-sep::after {
+      content: '';
+      flex: 1; width: 1px; background: rgba(59,232,211,0.18);
+    }
+    .pill-plus {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(59,232,211,0.28);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--graph);
+      background: var(--bg);
+      flex-shrink: 0;
+    }
+    .pill-sep-wrap {
+      display: flex; flex-direction: column;
+      align-items: center; height: 180px; justify-content: space-between;
+    }
+    .pill-line { flex: 1; width: 1px; background: rgba(59,232,211,0.18); }
+
+    /* ─── FEATURES ─── */
+    .features { background: var(--bg2); position: relative; overflow: hidden; }
+    .feat-wave-bg {
+      position: absolute; bottom: 0; left: -5%; width: 110%;
+      pointer-events: none; opacity: 0.13;
+      animation: ecgScan 12s linear infinite;
+    }
+    @keyframes ecgScan {
+      0%   { transform: translateX(0)    scaleY(1);    opacity: 0.13; }
+      20%  { transform: translateX(-3%)  scaleY(1.12); opacity: 0.18; }
+      45%  { transform: translateX(-8%)  scaleY(0.92); opacity: 0.10; }
+      60%  { transform: translateX(-12%) scaleY(1.2);  opacity: 0.20; }
+      80%  { transform: translateX(-6%)  scaleY(0.88); opacity: 0.11; }
+      100% { transform: translateX(0)    scaleY(1);    opacity: 0.13; }
+    }
+    /* ── Step animation layout ── */
+    .feat-anim-layout {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 72px; align-items: center;
+    }
+
+    /* Left: step info */
+    .feat-steps-info { position: relative; }
+    .feat-step-item {
+      opacity: 0; position: absolute; top: 0; left: 0; right: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: translateY(14px); pointer-events: none;
+    }
+    .feat-step-item.active {
+      opacity: 1; position: relative; transform: translateY(0); pointer-events: auto;
+    }
+    /* Reserve space for the tallest step text so layout doesn't collapse */
+    .feat-steps-body { position: relative; min-height: 220px; }
+    .feat-h3 { font-size: 1.65rem; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+    .feat-step-desc {
+      font-size: 0.92rem; color: rgba(255,255,255,0.62); line-height: 1.72; margin-bottom: 0;
+    }
+
+    /* Step dots */
+    .feat-step-dots { display: flex; gap: 8px; margin-top: 36px; align-items: center; }
+    .feat-step-dot {
+      height: 3px; border-radius: 2px; background: rgba(255,255,255,0.1);
+      cursor: pointer; transition: background 0.3s, width 0.35s ease;
+      width: 24px;
+    }
+    .feat-step-dot.active { width: 48px; background: var(--graph); }
+
+    /* Right: SVG frame */
+    .feat-phone-anim {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .feat-svg-frame {
+      position: relative; width: 100%;
+      aspect-ratio: 800 / 730;
+    }
+    .feat-step-img {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: contain; opacity: 0;
+      transition: opacity 0.65s ease;
+      filter: drop-shadow(0 32px 72px rgba(0,0,0,0.65));
+    }
+    .feat-step-img:first-child { position: absolute; }
+    .feat-step-img.active { opacity: 1; }
+
+    /* Progress bar */
+    .feat-progress-track {
+      width: 100%; height: 2px;
+      background: rgba(255,255,255,0.07); border-radius: 1px;
+      margin-top: 16px; overflow: hidden;
+    }
+    .feat-progress-fill {
+      height: 100%; background: var(--graph); border-radius: 1px; width: 0%;
+    }
+
+    /* ─── QUOTE + STATS COMBINED ─── */
+    .stats-combined {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+
+    /* ── Left: Quote panel ── */
+    .sq-left {
+      background: #292929;
+      position: relative;
+      overflow: hidden;
+      padding: 72px 64px 72px 300px; /* 300px left clears the 260px circle */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Concentric circles (decorative, left-anchored) */
+    @keyframes breathe {
+      0%, 100% { transform: translateY(-50%) scale(1);    opacity: 0.55; }
+      50%       { transform: translateY(-50%) scale(1.12); opacity: 0.78; }
+    }
+    .qc-group {
+      position: absolute;
+      left: 24px; top: 50%;
+      transform: translateY(-50%);
+      width: 260px; height: 260px;
+      opacity: 0.55;
+      animation: breathe 5s ease-in-out infinite;
+      transform-origin: center center;
+    }
+    .qc { position: absolute; border-radius: 50%; }
+    .qc-4 { inset: 0;                                                   background: rgba(0,130,117,0.10); }
+    .qc-3 { width: 213px; height: 213px; left: 23px; top: 23px;        background: rgba(0,130,117,0.15); }
+    .qc-2 { width: 168px; height: 168px; left: 46px; top: 46px;        background: rgba(0,130,117,0.20); }
+    .qc-1 { width: 122px; height: 122px; left: 69px; top: 69px;        background: rgba(0,130,117,0.44); }
+
+    /* Avatar — outside qc-group so opacity:1 is not inherited */
+    .q-avatar {
+      position: absolute;
+      left: 108px; top: 50%;
+      transform: translateY(-50%);
+      width: 91px; height: 97px;
+      object-fit: cover; z-index: 3;
+      opacity: 1;
+    }
+
+    /* Quote content stack */
+    .sq-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .q-mark         { width: 46px; height: auto; display: block; }
+    .q-mark-open    { /* inherits */ }
+    .q-mark-close   { transform: rotate(180deg); align-self: flex-end; }
+    .q-text {
+      font-size: 20px; font-weight: 400;
+      line-height: 1.5; color: #C8E2DF; margin: 0;
+    }
+    .q-author {
+      font-size: 14px; font-weight: 400;
+      color: rgba(200,226,223,0.7); margin: 0;
+    }
+
+    /* ── Right: Stats panel ── */
+    .sq-right {
+      background: var(--primary);
+      padding: 72px 72px;
+      display: flex; flex-direction: column;
+      justify-content: center; gap: 16px;
+      position: relative; overflow: hidden;
+    }
+    .sq-right::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(140deg, rgba(0,0,0,0.2) 0%, transparent 60%);
+    }
+    .stats-num {
+      position: relative; z-index: 1;
+      font-size: clamp(3.5rem, 5vw, 5.8rem);
+      font-weight: 800; letter-spacing: -0.04em; line-height: 0.9;
+    }
+    .stats-num .n-hi   { color: var(--lo-line); }
+    .stats-num .n-plus { color: rgba(0,0,0,0.38); font-size: 0.55em; }
+    .slot-char { display: inline-block; min-width: 0.52em; text-align: center; }
+    .slot-sep  { display: inline-block; }
+    .stats-word {
+      position: relative; z-index: 1;
+      font-size: 1.7rem; font-weight: 800;
+      color: rgba(0,0,0,0.72); letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .stats-rule {
+      width: 48px; height: 1px;
+      background: rgba(0,0,0,0.2);
+      position: relative; z-index: 1; margin: 4px 0;
+    }
+    .stats-sub {
+      position: relative; z-index: 1;
+      font-size: 0.85rem; color: rgba(0,0,0,0.52);
+    }
+    .stats-sub strong { color: var(--lo-line); font-weight: 700; }
+
+    /* ─── BCT FOOTER ─── */
+    footer {
+      position: relative; z-index: 2;
+      background: rgba(0,0,0,0.5);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 64px 64px 40px;
+      backdrop-filter: blur(8px);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+      padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 36px;
+    }
+    .f-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .f-desc { font-size: 14px; line-height: 2; color: rgba(255,255,255,0.45); max-width: 280px; }
+    .f-col h4 { font-size: 10px; font-weight: 700; letter-spacing: 2px; color: rgba(255,255,255,0.25); text-transform: uppercase; margin-bottom: 18px; font-family: 'Space Grotesk', sans-serif; }
+    .f-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .f-links a { font-size: 14px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; font-family: 'Space Grotesk', sans-serif; }
+    .f-links a:hover { color: #fff; }
+    .footer-btm { display: flex; justify-content: space-between; align-items: center; }
+    .f-copy, .f-parent { font-size: 12px; color: rgba(255,255,255,0.25); font-family: 'Space Grotesk', sans-serif; }
+  </style>
+<link rel="stylesheet" href="../../bct-system.css">
+<script src="../../bct-system.js" defer></script>
+<style id="bctpage-css">
+/* flir.html — mobile layout fixes */
+.sec-h2{font-weight:700!important;letter-spacing:-.01em!important}
+/* flir eyebrows in the page's amber accent (overrides the system grey) */
+body .sec-label,body p.sec-label,body .features .sec-h2{color:var(--lo-line)!important}
+/* Features heading spacing (eyebrow style itself comes from bct-system.css) */
+.features .sec-h2{margin-bottom:28px!important}
+.features .feat-h3{color:#fff!important}
+@media(max-width:768px){
+  .wrap{padding-left:6vw!important;padding-right:6vw!important}
+  /* HERO: full-bleed device image on top; text like the homepage "Welcome to our world" (left aligned) */
+  .hero{grid-template-columns:1fr!important;grid-template-rows:auto auto!important;align-items:start!important;justify-items:stretch!important;min-height:0!important;height:auto!important;padding:92px 6vw 40px!important;text-align:left}
+  .hero-right{order:-1!important;width:100vw!important;max-width:none!important;margin:0 0 6px calc(50% - 50vw)!important;height:auto!important}
+  .hero-right .device-wrap{width:100%!important;margin:0!important;padding:0!important}
+  .hero-right .device-img{width:100%!important;height:auto!important;max-height:none!important;transform:scale(1.14);transform-origin:center top}
+  .hero-left{order:0!important;height:auto!important;max-width:560px;padding:0!important}
+  .hero-h1{font-size:clamp(26px,7vw,30px)!important;line-height:1.18!important;font-weight:700!important}
+  .hero-h1 br{display:none!important}
+  .hero-sub{max-width:none!important;margin:14px 0 0!important;font-size:16px!important;line-height:1.7!important;color:#9aa0a6!important}
+  .hero-chips{justify-content:flex-start!important;flex-wrap:wrap}
+  /* tighter section rhythm */
+  .section{padding:48px 0!important}
+  /* MISSION: two cards -> one column */
+  .mission-grid{grid-template-columns:1fr!important;gap:16px!important;min-height:0!important}
+  .m-card{min-height:0!important}
+  /* SERVICE CONCEPT: wrap heading; stack pill tightly */
+  .service .sec-h2{white-space:normal!important;font-size:26px!important;line-height:1.28!important}
+  .pill{grid-template-columns:1fr!important;grid-auto-rows:auto!important;align-items:start!important;width:100%!important;max-width:none!important;padding:34px 24px!important;border-radius:28px!important;gap:0!important}
+  .pill>div{min-height:0!important;height:auto!important;justify-content:flex-start!important;padding:8px 0!important}
+  .pill-sep-wrap{flex-direction:row!important;width:100%!important;height:auto!important;min-height:0!important;margin:8px 0!important;align-items:center!important;justify-content:center!important}
+  .pill-line{width:auto!important;height:1px!important;min-height:0!important;flex:1 1 auto!important}
+  /* FEATURES: phone image on top (fixed frame width so it can't collapse), copy below */
+  .feat-anim-layout{grid-template-columns:1fr!important;gap:22px!important}
+  .feat-phone-anim{order:-1!important;width:100%!important;max-width:none!important;margin:0!important}
+  .feat-svg-frame{width:330px!important;max-width:88vw!important;margin:0 auto!important}
+  .feat-progress-track{display:none!important}
+  .feat-steps-info{order:0!important}
+  /* active step flows statically so the dots hug the copy (no 220px reserved box) */
+  .feat-steps-body{min-height:0!important}
+  .feat-step-item{position:static!important;display:none!important}
+  .feat-step-item.active{display:block!important;opacity:1!important;transform:none!important}
+  .feat-step-dots{margin-top:16px!important}
+  /* DOWNLOADS: stack; avatar above text */
+  .stats-combined{grid-template-columns:1fr!important;min-height:0!important}
+  .sq-left,.sq-right{padding-left:6vw!important;padding-right:6vw!important;text-align:center}
+  .q-avatar{position:relative!important;top:0!important;left:0!important;right:0!important;transform:none!important;margin:0 auto 14px!important;display:block}
+  .sq-content{position:relative;z-index:1}
+}
+</style>
+</head>
+<body class="bct-scale bct-dark">
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav data-orig-hidden style="display:none!important" id="nav">
+  <a href="../Claude/BCT Taipei Dark.html" class="nav-logo">
+    <img src="../Claude/uploads/ic_bct_logo_white.png" alt="Bahwan CyberTek" style="height:34px;width:auto;display:block">
+  </a>
+  <div class="nav-links">
+    <a href="../Claude/BCT Taipei Dark.html#about">About</a>
+    <a href="../Claude/BCT Taipei Dark.html#services">Services</a>
+    <a href="../Claude/BCT Taipei Dark.html#process">Process</a>
+    <div class="nav-work-wrap" id="navWorkWrap">
+      <button class="nav-work-btn" aria-haspopup="true" aria-expanded="false">
+        Case Studies
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="2,4 6,8 10,4"/>
+        </svg>
+      </button>
+      <div class="nav-dropdown" role="menu">
+        <a href="../Claude/fitting.html" role="menuitem">Dynamic Cycling Fit</a>
+        <a href="flir.html" role="menuitem" class="current">FLIR</a>
+        <a href="../Claude/DataLake.html" role="menuitem">DataLake</a>
+        <a href="../Claude/eshipping.html" role="menuitem">eShipping</a>
+        <a href="../Claude/costombike.html" role="menuitem">Custom Bike</a>
+        <a href="../Claude/gid.html" role="menuitem">Account System</a>
+      </div>
+    </div>
+  </div>
+  <a href="../Claude/BCT Taipei Dark.html#cta" class="nav-btn">Contact Us</a>
+</nav>
+<nav id="bctnav" class="on-dark">
+  <div class="bar">
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="logo" href="../../index.html"><img src="../../logo_white.svg" alt="BahwanCyberTek"></a>
+    <div class="menu">
+      <a href="../../index.html">Services</a>
+      <div class="navdrop">
+        <a class="droptrig" href="../../index.html#products">Products <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="dropmenu">
+          <a href="https://officepower-website.pages.dev/" target="_blank" rel="noopener">Office Power</a>
+          <a href="https://op-nova.bct-tw.org/" target="_blank" rel="noopener">NOVA</a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <a class="droptrig" href="../../index.html">Case Studies <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="dropmenu">
+          <a href="../middle-platform/" data-tc="商務中台">Middle Platform</a>
+          <a href="../drug-review/" data-tc="新藥審查 AI">Drug Review AI</a>
+          <a href="../Claude/fitting.html">Dynamic Cycling Fit</a>
+          <a href="flir.html">FLIR</a>
+          <a href="../Claude/DataLake.html">DataLake</a>
+          <a href="../Claude/eshipping.html">eShipping</a>
+          <a href="../Claude/custombike.html">Custom Bike</a>
+          <a href="../Claude/gac.html">Account System</a>
+        </div>
+      </div>
+      <div class="navdrop">
+        <a class="droptrig" href="../../index.html#cult">Team <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="dropmenu">
+          <a href="../../index.html#cult">Culture</a>
+          <a href="../../design/index.html">Design Team</a>
+        </div>
+      </div>
+    </div>
+    <p class="langsw langsw-nav" data-noi18n aria-label="Language"></p>
+    <a class="cta" href="mailto:taipei-bct@bahwancybertek.com">Contact Us</a>
+  </div>
+  <div class="navmenu" aria-hidden="true">
+    <a href="../../index.html">Services</a>
+    <div class="nm-work">
+      <button class="nm-worktrig" aria-expanded="false">Products <svg class="nm-caret" width="16" height="10" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nm-sub">
+        <a href="https://officepower-website.pages.dev/" target="_blank" rel="noopener">Office Power</a>
+        <a href="https://op-nova.bct-tw.org/" target="_blank" rel="noopener">NOVA</a>
+      </div>
+    </div>
+    <div class="nm-work">
+      <button class="nm-worktrig" aria-expanded="false">Case Studies <svg class="nm-caret" width="16" height="10" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nm-sub">
+          <a href="../middle-platform/" data-tc="商務中台">Middle Platform</a>
+          <a href="../drug-review/" data-tc="新藥審查 AI">Drug Review AI</a>
+          <a href="../Claude/fitting.html">Dynamic Cycling Fit</a>
+          <a href="flir.html">FLIR</a>
+          <a href="../Claude/DataLake.html">DataLake</a>
+          <a href="../Claude/eshipping.html">eShipping</a>
+          <a href="../Claude/custombike.html">Custom Bike</a>
+          <a href="../Claude/gac.html">Account System</a>
+      </div>
+    </div>
+    <div class="nm-work">
+      <button class="nm-worktrig" aria-expanded="false">Team <svg class="nm-caret" width="16" height="10" viewBox="0 0 11 7" fill="none" aria-hidden="true"><path d="M1 1.3 5.5 5.7 10 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nm-sub">
+        <a href="../../index.html#cult">Culture</a>
+        <a href="../../design/index.html">Design Team</a>
+      </div>
+    </div>
+    <p class="langsw langsw-m" data-noi18n aria-label="Language"></p>
+  </div>
+</nav>
+<script>(function(){var n=document.getElementById("bctnav");if(!n)return;var b=n.querySelector(".burger");if(b)b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o);});n.querySelectorAll(".nm-worktrig").forEach(function(wt){wt.addEventListener("click",function(){var w=wt.closest(".nm-work");var o=w.classList.toggle("open");wt.setAttribute("aria-expanded",o);});});})();</script>
+<script>(function(){var n=document.getElementById("bctnav");if(!n)return;var ly=null;addEventListener("scroll",function(){var y=scrollY;if(ly===null||Math.abs(y-ly)>1000){ly=y;return;}var d=y-ly;ly=y;if(y<90||d<-2)n.classList.remove("navhid");else if(d>6)n.classList.add("navhid");},{passive:true});})();</script>
+
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+
+  <div class="hero-left">
+    <h1 class="hero-h1 reveal d1">
+      Seamless Connectivity<br>
+      for Your <span class="accent">Specialized</span><br>
+      Sensors
+    </h1>
+    <p class="hero-sub reveal d2">
+      A mobile companion connecting FLIR's environmental sensors to real-time monitoring, intelligent alarms, and custom PDF reports over a proprietary Bluetooth protocol.
+    </p>
+    <div class="hero-chips reveal d3">
+      <span class="chip">App Develop</span>
+      <span class="chip">iOS &amp; Android</span>
+      <span class="chip">Real-time Data</span>
+    </div>
+  </div>
+
+  <!-- Custom cursor elements -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <div class="hero-right reveal d2">
+    <div class="hero-device-glow"></div>
+    <div class="device-wrap" id="deviceWrap">
+      <img class="device-img" id="deviceImg" src="FLIR Image/Device-2.webp" alt="FLIR App Mockup">
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════ MISSION ═══════════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="mission-head reveal" style="text-align:center;margin-bottom:48px">
+      <p class="sec-label" style="justify-content:center;display:flex">Our Mission</p>
+      <h2 class="sec-h2">What We Built for FLIR</h2>
+    </div>
+    <div class="mission-grid" style="grid-template-columns:1fr 1fr">
+      <div class="m-card m-card-1 reveal">
+        <div class="m-card-bg"></div>
+        <div class="m-card-ov"></div>
+        <div class="m-card-body" style="text-align:center">
+          <div class="m-card-ico" style="position:relative;top:auto;right:auto;margin:0 auto 16px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01M5.657 13.657a8.5 8.5 0 0112.686 0M2.343 10.343a13.5 13.5 0 0119.314 0"/>
+            </svg>
+          </div>
+          <div class="m-card-num" style="justify-content:center;display:flex">Remote Monitoring</div>
+          <div class="m-card-title">Monitor from a safe distance</div>
+          <div class="m-card-desc">Technicians can remotely monitor a variety of environmental conditions from outside unsafe or difficult to reach areas.</div>
+        </div>
+      </div>
+      <div class="m-card m-card-2 reveal d1">
+        <div class="m-card-bg"></div>
+        <div class="m-card-ov"></div>
+        <div class="m-card-body" style="text-align:center">
+          <div class="m-card-ico" style="position:relative;top:auto;right:auto;margin:0 auto 16px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div class="m-card-num" style="justify-content:center;display:flex">Capture Data</div>
+          <div class="m-card-title">Record, analyse, and share</div>
+          <div class="m-card-desc">Collect measurement data for displaying trend and further analysis as well as sharing findings with others.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════ SERVICE CONCEPT ═══════════ -->
+<section class="section service">
+  <div class="service-bg"></div>
+  <div class="wrap">
+    <div class="service-head reveal" style="text-align:center">
+      <p class="sec-label" style="justify-content:center;display:flex">Service Concept</p>
+      <h2 class="sec-h2" style="white-space:nowrap">One App &nbsp;·&nbsp; Every Meter &nbsp;·&nbsp; Real&#8209;Time</h2>
+    </div>
+    <div class="pill reveal d1">
+      <div>
+        <h3 class="pill-item-title teal">Remote connection &amp;<br>Real time monitoring</h3>
+        <p class="pill-item-desc">Allow multiple and different meters to connect through FLIR's BT protocol. Display live readings from all devices simultaneously on a single screen, from a safe distance.</p>
+      </div>
+      <div class="pill-sep-wrap">
+        <div class="pill-line"></div>
+        <div class="pill-plus">+</div>
+        <div class="pill-line"></div>
+      </div>
+      <div>
+        <h3 class="pill-item-title amber">Display trends &amp;<br>Custom report</h3>
+        <p class="pill-item-desc">Graphical and numerical representation of all measurement data. Generate detailed custom PDF reports with user-defined information, timestamps, and alarm records.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════ FEATURES ═══════════ -->
+<section class="section features">
+  <img class="feat-wave-bg" src="FLIR Image/Wave.svg" alt="">
+  <div class="wrap">
+
+    <!-- Step animation layout -->
+    <div class="feat-anim-layout reveal">
+
+      <!-- Left: sec-h2 + step copy (auto-updates with animation) -->
+      <div class="feat-steps-info">
+
+        <h2 class="sec-h2" style="margin-bottom:48px">Features</h2>
+
+        <div class="feat-steps-body">
+          <div class="feat-step-item active" id="fstep-1">
+            <h3 class="feat-h3">Enable alarms.<br>Return to live view.</h3>
+            <p class="feat-step-desc">Select any connected device and configure its high and low alarm thresholds. Toggle the alarm on and tap back to return to the live dashboard. Your settings are saved instantly.</p>
+          </div>
+
+          <div class="feat-step-item" id="fstep-2">
+            <h3 class="feat-h3">All meters.<br>One live screen.</h3>
+            <p class="feat-step-desc">Watch Humidity and Sound Level values shift in real-time as conditions change. When a reading demands a closer look, tap its card to drill into the full measurement detail.</p>
+          </div>
+
+          <div class="feat-step-item" id="fstep-3">
+            <h3 class="feat-h3">Tap any point.<br>See the exact moment.</h3>
+            <p class="feat-step-desc">The detail view renders a full measurement graph with alarm threshold lines. Switch to light mode for bright environments, or export a timestamped PDF report directly from the app.</p>
+          </div>
+        </div>
+
+        <!-- Step progress dots -->
+        <div class="feat-step-dots">
+          <div class="feat-step-dot active" data-goto="0"></div>
+          <div class="feat-step-dot" data-goto="1"></div>
+          <div class="feat-step-dot" data-goto="2"></div>
+        </div>
+      </div>
+
+      <!-- Right: SVG phone screens cycling automatically -->
+      <div class="feat-phone-anim">
+        <div class="feat-svg-frame">
+          <img class="feat-step-img active" src="FLIR Image/Step1.webp" alt="Step 1 – Set Alarm">
+          <img class="feat-step-img"        src="FLIR Image/Step2.webp" alt="Step 2 – Live Monitoring">
+          <img class="feat-step-img"        src="FLIR Image/Step3.webp" alt="Step 3 – Inspect &amp; Report">
+        </div>
+        <!-- Thin progress bar showing time until next step -->
+        <div class="feat-progress-track">
+          <div class="feat-progress-fill" id="feat-progress"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════ QUOTE + STATS ═══════════ -->
+<div class="stats-combined">
+
+  <!-- Left: Quote -->
+  <div class="sq-left reveal">
+    <!-- Concentric circles (breathing animation) -->
+    <div class="qc-group">
+      <div class="qc qc-4"></div>
+      <div class="qc qc-3"></div>
+      <div class="qc qc-2"></div>
+      <div class="qc qc-1"></div>
+    </div>
+    <!-- Avatar outside group → full opacity -->
+    <img class="q-avatar" src="FLIR Image/Customer.svg" alt="Vernis Yang">
+
+    <!-- Quote content -->
+    <div class="sq-content">
+      <img class="q-mark q-mark-open" src="FLIR Image/quote.svg" alt="">
+      <p class="q-text">High efficiency and quick response, also has good quality output. Great communication and knowledge about mobile app launches. Very patient team willing to work through challenges.</p>
+      <p class="q-author">– Vernis Yang, Director R&amp;D</p>
+      <img class="q-mark q-mark-close" src="FLIR Image/quote.svg" alt="">
+    </div>
+  </div>
+
+  <!-- Right: Stats -->
+  <div class="sq-right reveal d1">
+    <div class="stats-num">
+      <span class="n-hi" id="stat-num">1,000,000</span><span class="n-plus">+</span>
+    </div>
+    <div class="stats-word">downloads</div>
+    <div class="stats-rule"></div>
+    <div class="stats-sub">Ratings of <strong>4.7+</strong> / 5 on Play &amp; App Stores</div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer data-orig-hidden style="display:none!important">
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand"><img src="../Claude/uploads/ic_bct_logo_white.png" alt="Bahwan CyberTek" style="height:28px;width:auto;opacity:0.7"></div>
+      <p class="f-desc">Global digital transformation. Delivering innovative technology since 1999.</p>
+    </div>
+    <div class="f-col"><h4>Services</h4><ul class="f-links">
+      <li><a href="#">AI Application</a></li>
+      <li><a href="#">Data Platform</a></li>
+      <li><a href="#">Cloud Services</a></li>
+      <li><a href="#">UI / UX Design</a></li>
+      <li><a href="#">Mobile &amp; Web Apps</a></li>
+    </ul></div>
+    <div class="f-col"><h4>Company</h4><ul class="f-links">
+      <li><a href="../Claude/BCT Taipei Dark.html#about">About Us</a></li>
+      <li><a href="../Claude/BCT Taipei Dark.html#process">Our Process</a></li>
+      <li><a href="../Claude/BCT Taipei Dark.html#cases">Case Studies</a></li>
+      <li><a href="#">Careers</a></li>
+    </ul></div>
+    <div class="f-col"><h4>Contact</h4><ul class="f-links">
+      <li><a href="#">hello@bcttaipei.com</a></li>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">Taipei, Taiwan</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-btm">
+    <div class="f-copy">© 2026 BCT Taipei. All rights reserved.</div>
+    <div class="f-parent">Bahwan CyberTek Group</div>
+  </div>
+</footer>
+
+
+<script>
+/* ── Nav scroll + dropdown ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  const scrolled = scrollY > 80;
+  nav.classList.toggle('scrolled', scrolled);
+  document.documentElement.style.setProperty('--nav-bg', scrolled ? 'rgba(4,5,13,0.85)' : 'rgba(4,5,13,0.6)');
+}, { passive: true });
+const navWorkWrap = document.getElementById('navWorkWrap');
+navWorkWrap.querySelector('.nav-work-btn').addEventListener('click', e => {
+  e.stopPropagation();
+  const open = navWorkWrap.classList.toggle('open');
+  navWorkWrap.querySelector('.nav-work-btn').setAttribute('aria-expanded', open);
+});
+document.addEventListener('click', () => {
+  navWorkWrap.classList.remove('open');
+  navWorkWrap.querySelector('.nav-work-btn').setAttribute('aria-expanded', false);
+});
+
+/* ── Scroll reveal ── replays each time a block comes back; resets once fully off screen
+   (the hero's entrance on load plays once) */
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.intersectionRatio >= 0.1) e.target.classList.add('on');
+    else if (!e.isIntersecting && !e.target.closest('.hero')) e.target.classList.remove('on');
+  });
+}, { threshold: [0, 0.1] });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+
+/* ── Pill stroke cursor interaction ── */
+(function () {
+  const pill = document.querySelector('.pill');
+  if (!pill) return;
+
+  pill.addEventListener('mousemove', e => {
+    const r = pill.getBoundingClientRect();
+    const EDGE = 32; // px from border edge counts as "on stroke"
+    const onLeft   = e.clientX - r.left   < EDGE;
+    const onRight  = r.right  - e.clientX < EDGE;
+    const onTop    = e.clientY - r.top    < EDGE;
+    const onBottom = r.bottom - e.clientY < EDGE;
+    if (onLeft || onRight || onTop || onBottom) {
+      pill.classList.add('stroke-hover');
+    } else {
+      pill.classList.remove('stroke-hover');
+    }
+  });
+  pill.addEventListener('mouseleave', () => pill.classList.remove('stroke-hover'));
+})();
+
+/* ── Slot-machine counter ── */
+(function () {
+  const el = document.getElementById('stat-num');
+  if (!el) return;
+  let fired = false;
+  let timers = [];   // every pending timeout/interval of the current spin, so a reset can stop it
+  const DISPLAY = '1,000,000'; // final string shown
+  const resting = el.innerHTML;
+
+  function buildReels() {
+    el.innerHTML = '';
+    DISPLAY.split('').forEach(ch => {
+      const span = document.createElement('span');
+      if (/\d/.test(ch)) {
+        span.className = 'slot-char';
+        span.dataset.target = ch;
+        span.textContent = Math.floor(Math.random() * 10); // random start
+      } else {
+        span.className = 'slot-sep';
+        span.textContent = ch;
+      }
+      el.appendChild(span);
+    });
+  }
+
+  function spinDigit(span, delayMs) {
+    const target = span.dataset.target;
+    const spinCount = 18 + Math.floor(Math.random() * 14); // how many random frames
+    let frame = 0;
+    timers.push(setTimeout(() => {
+      const iv = setInterval(() => {
+        frame++;
+        if (frame < spinCount) {
+          span.textContent = Math.floor(Math.random() * 10);
+          span.style.opacity = 0.4 + (frame / spinCount) * 0.6; // brightens as it settles
+        } else {
+          span.textContent = target;
+          span.style.opacity = 1;
+          clearInterval(iv);
+        }
+      }, 38);
+      timers.push(iv);
+    }, delayMs));
+  }
+
+  function run() {
+    buildReels();
+    let digitIndex = 0;
+    el.querySelectorAll('.slot-char').forEach(span => {
+      spinDigit(span, digitIndex * 110); // 110ms stagger per digit
+      digitIndex++;
+    });
+  }
+
+  // back to the resting number, nothing left spinning
+  function reset() {
+    timers.forEach(t => { clearTimeout(t); clearInterval(t); });
+    timers = [];
+    el.innerHTML = resting;
+  }
+
+  // spins again each time it comes back; resets once fully off screen
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.intersectionRatio >= 0.5 && !fired) {
+        fired = true;
+        run();
+      } else if (!e.isIntersecting && fired) {
+        fired = false;
+        reset();
+      }
+    });
+  }, { threshold: [0, 0.5] }).observe(el);
+})();
+
+/* ── Features: Auto step animation (Step1→Step2→Step3→loop) ── */
+(function() {
+  // Durations per step in ms
+  const DURATIONS = [3800, 4200, 4600];
+
+  const imgs  = document.querySelectorAll('.feat-step-img');
+  const items = [
+    document.getElementById('fstep-1'),
+    document.getElementById('fstep-2'),
+    document.getElementById('fstep-3'),
+  ];
+  const dots  = document.querySelectorAll('.feat-step-dot');
+  const fill  = document.getElementById('feat-progress');
+
+  if (!imgs.length) return;
+
+  let current = 0;
+  let stepTimer = null;
+
+  function animateProgress(duration) {
+    if (!fill) return;
+    fill.style.transition = 'none';
+    fill.style.width = '0%';
+    // double rAF to ensure the reset paints before we start the transition
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      fill.style.transition = 'width ' + duration + 'ms linear';
+      fill.style.width = '100%';
+    }));
+  }
+
+  function goTo(n) {
+    const prev = current;
+    current = ((n % DURATIONS.length) + DURATIONS.length) % DURATIONS.length;
+
+    // Swap SVG images
+    imgs[prev].classList.remove('active');
+    imgs[current].classList.add('active');
+
+    // Swap text panels
+    if (items[prev]) items[prev].classList.remove('active');
+    if (items[current]) items[current].classList.add('active');
+
+    // Swap dots
+    dots[prev] && dots[prev].classList.remove('active');
+    dots[current] && dots[current].classList.add('active');
+
+    // Restart progress bar
+    animateProgress(DURATIONS[current]);
+
+    // Schedule next step
+    clearTimeout(stepTimer);
+    stepTimer = setTimeout(() => goTo(current + 1), DURATIONS[current]);
+  }
+
+  // Swipe left/right on the phone area to change steps (mobile)
+  (function(){
+    const zone = document.querySelector('.feat-anim-layout');
+    if (!zone) return;
+    let sx = null, sy = null;
+    zone.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    zone.addEventListener('touchend', e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) { clearTimeout(stepTimer); goTo(current + (dx < 0 ? 1 : -1)); }
+    }, { passive: true });
+  })();
+
+  // Dot click overrides
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      clearTimeout(stepTimer);
+      goTo(parseInt(dot.dataset.goto, 10));
+    });
+  });
+
+  // Kick off
+  goTo(0);
+})();
+
+/* ── Custom cursor + device 3D tilt ── */
+(function() {
+  const dot  = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  const wrap = document.getElementById('deviceWrap');
+  const img  = document.getElementById('deviceImg');
+
+  document.addEventListener('mousemove', e => {
+    dot.style.left  = e.clientX + 'px';
+    dot.style.top   = e.clientY + 'px';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top  = e.clientY + 'px';
+  });
+
+  const heroRight = document.querySelector('.hero-right');
+  if (heroRight) {
+    heroRight.addEventListener('mouseenter', () => {
+      dot.classList.add('active');
+      ring.classList.add('active');
+    });
+    heroRight.addEventListener('mouseleave', () => {
+      dot.classList.remove('active');
+      ring.classList.remove('active');
+      ring.classList.remove('hover');
+      img.style.transform = '';
+      img.style.animationPlayState = 'running';
+    });
+  }
+
+  if (wrap) {
+    wrap.addEventListener('mouseenter', () => {
+      ring.classList.add('hover');
+      img.style.animationPlayState = 'paused';
+    });
+    wrap.addEventListener('mouseleave', () => {
+      ring.classList.remove('hover');
+      img.style.transform = '';
+      img.style.animationPlayState = 'running';
+    });
+    wrap.addEventListener('mousemove', e => {
+      const r = wrap.getBoundingClientRect();
+      const x = (e.clientX - r.left)  / r.width  - 0.5;
+      const y = (e.clientY - r.top)   / r.height - 0.5;
+      img.style.transform = `perspective(1000px) rotateY(${x * 14}deg) rotateX(${-y * 10}deg) scale(1.02)`;
+    });
+  }
+})();
+</script>
+<section class="bctworks" id="works">
+  <div class="bw-inner">
+    <div class="bw-head"><h2>More case studies</h2>
+      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and grow.</p></div>
+    <div class="bw-grid">
+      <a class="bw-card" href="../middle-platform/">
+        <img src="../Claude/uploads/card_platform.webp?v=2" alt="Middle Platform" loading="lazy">
+        <div class="bw-info"><span class="bw-name" data-tc="商務中台">Middle Platform</span>
+          <p class="bw-desc" data-tc="模組化商務中台，讓各區分階段導入 SAP 時，所有通路照常運作。">A modular commerce platform keeping every channel running through a phased SAP move.</p>
+          <div class="bw-pills"><span data-tc="商務">Commerce</span><span data-tc="平台">Platform</span></div></div>
+      </a>
+      <a class="bw-card" href="../drug-review/">
+        <img src="../Claude/uploads/card_drugreview.webp?v=2" alt="Drug Review AI" loading="lazy">
+        <div class="bw-info"><span class="bw-name" data-tc="新藥審查 AI">Drug Review AI</span>
+          <p class="bw-desc" data-tc="以 RAG 打造的決策輔助，把新藥審查的證據蒐集從數月縮短到幾分鐘。">RAG decision support that cuts drug-review evidence gathering from months to minutes.</p>
+          <div class="bw-pills"><span>AI / GenAI</span><span data-tc="公部門">Public Sector</span></div></div>
+      </a>
+      <a class="bw-card" href="../Claude/DataLake.html">
+        <img src="../Claude/uploads/card_datalake.webp" alt="DataLake" loading="lazy">
+        <div class="bw-info"><span class="bw-name">DataLake</span>
+          <p class="bw-desc">A secure AWS data lake turning factory data into business intelligence.</p>
+          <div class="bw-pills"><span>Data</span><span>Platform</span></div></div>
+      </a>
+      <a class="bw-card" href="../Claude/eshipping.html">
+        <img src="../Claude/uploads/card_eshipping.webp" alt="eShipping" loading="lazy">
+        <div class="bw-info"><span class="bw-name">eShipping</span>
+          <p class="bw-desc">Automated shipment tracking with real-time status from global carriers.</p>
+          <div class="bw-pills"><span>Logistics</span><span>Web</span></div></div>
+      </a>
+      <a class="bw-card" href="../Claude/custombike.html">
+        <img src="../Claude/uploads/card_custombike.webp" alt="Custom Bike" loading="lazy">
+        <div class="bw-info"><span class="bw-name">Custom Bike</span>
+          <p class="bw-desc">A global customization platform for made-to-order bicycles, from paint styles to parts.</p>
+          <div class="bw-pills"><span>Commerce</span><span>Web</span></div></div>
+      </a>
+      <a class="bw-card" href="../Claude/gac.html">
+        <img src="../Claude/uploads/card_account.webp" alt="Account System" loading="lazy">
+        <div class="bw-info"><span class="bw-name">Account System</span>
+          <p class="bw-desc">One consumer identity across services, with secure multi-login.</p>
+          <div class="bw-pills"><span>Consumer Platform</span></div></div>
+      </a>
+      <a class="bw-card" href="../Claude/fitting.html">
+        <img src="../Claude/uploads/card_dcf.webp" alt="Dynamic Cycling Fit" loading="lazy">
+        <div class="bw-info"><span class="bw-name">Dynamic Cycling Fit</span>
+          <p class="bw-desc">Machine-learning bike fitting that dials in every rider&#39;s perfect position.</p>
+          <div class="bw-pills"><span>Fitness &amp; Health</span><span>App</span></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+<footer id="bctftr">© 2026 BCT Taipei. All rights reserved. · Bahwan CyberTek Group</footer>
+<script src="../../i18n.js?v=20261002h"></script>
+</body>
+</html>
