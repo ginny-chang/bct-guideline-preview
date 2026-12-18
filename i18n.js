@@ -18,8 +18,10 @@
     "Services": "服務",
     "Products": "產品",
     "Case studies": "案例",
+    "Case Studies": "案例",
     "Team": "團隊",
     "Contact us": "聯絡我們",
+    "Contact Us": "聯絡我們",
     "Skip the tour ↓": "略過導覽 ↓",
     "Scroll": "向下捲動",
     "↺ Back to the story": "↺ 回到故事",
@@ -32,26 +34,32 @@
 
     /* the fly-through captions */
     "The office": "辦公室",
+    "The Office": "辦公室",
     "Welcome to our world": "歡迎來到我們的世界",
     "This is BCT Taipei. Everything you're about to see was designed, built and shipped by our team. The tour takes a minute.":
       "這裡是 BCT 台北。接下來看到的一切，都由我們的團隊設計、開發並上線。導覽只需要一分鐘。",
     "The stand-up": "每日站會",
+    "The Stand-up": "每日站會",
     "Aligned every morning": "每天早上對齊方向",
     "Fifteen minutes every morning: visible progress, honest blockers, and no surprises in week twelve.":
       "每天早上十五分鐘：進度看得見、卡點說得出，第十二週不會有意外。",
     "The work": "我們的作品",
+    "The Work": "我們的作品",
     "Projects that ship": "真正上線的專案",
     "Every product in this showcase is live in production. The measure we trust most: clients who come back.":
       "這裡展示的每個產品都在正式環境運行。我們最看重的指標：回頭的客戶。",
     "The meeting": "會議室",
+    "The Meeting": "會議室",
     "The next seat is yours": "下一個位子是你的",
     "Bring an idea. Scope, design and delivery get worked out at this table, before a single line of code.":
       "帶著想法來。範圍、設計與交付都在這張桌子上談定，然後才開始寫程式。",
     "The pantry": "茶水間",
+    "The Pantry": "茶水間",
     "Good work, good coffee": "好作品，好咖啡",
     "Pour-over, darts and the Taipei skyline. This is where the team recharges between sprints.":
       "手沖咖啡、飛鏢與台北的天際線。這是團隊在衝刺之間充電的地方。",
     "The team": "團隊",
+    "The Team": "團隊",
     "We're BCT Taipei 👋": "我們是 BCT\u00A0台北\u00A0👋",
     "The whole team, in one frame. Tell us about your next product, or come build it with us.":
       "全團隊，同一個畫面。告訴我們你的下一個產品，或加入我們一起打造。",
@@ -284,6 +292,7 @@
     "Project Goal": "專案目標",
     "Craft Your Dream Bike": "打造你的夢想單車",
     "with Seamless Global Support": "全球支援無縫接軌",
+    "Craft Your Dream Bike, with Seamless Global Support": "打造你的夢想單車，全球支援無縫接軌",
     "Innovation": "創新",
     "Create Excellence UX Flow": "卓越的購物流程",
     "Make Shopping Enjoyable & Efficient": "讓選購愉快又有效率",
@@ -681,4 +690,28 @@
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", start);
   else start();
+
+  /* Clicking a header item that jumps to a section leaves :focus-within set,
+     and the fixed bar stays under the pointer, so :hover keeps the dropdown
+     open. Shut it until the pointer actually leaves. */
+  document.addEventListener("click", (e) => {
+    const hit = e.target.closest(".droptrig, .dropmenu a");
+    if (!hit) return;
+    const drop = hit.closest(".navdrop");
+    if (!drop) return;
+    drop.classList.add("shut");
+    if (drop.contains(document.activeElement)) document.activeElement.blur();
+    if (drop.dataset.shutArmed) return;
+    drop.dataset.shutArmed = "1";
+    const release = (ev) => {
+      if (ev.type === "pointermove" && drop.contains(ev.target)) return;
+      if (ev.type === "focusin" && drop.matches(":hover")) return;
+      drop.classList.remove("shut");
+      drop.dataset.shutArmed = "";
+      document.removeEventListener("pointermove", release);
+      drop.removeEventListener("focusin", release);
+    };
+    document.addEventListener("pointermove", release);
+    drop.addEventListener("focusin", release);
+  });
 })();
