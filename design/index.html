@@ -822,11 +822,10 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 @media(max-width:700px){
   .canvas-start{height:460svh}
   .canvas-object{position:absolute!important;left:0!important;right:0;top:13%!important;width:100%!important;max-width:none;
-    display:flex;justify-content:center;padding:0 40px 0 56px;rotate:none;translate:0 0;
-    opacity:0;transform:translateY(46px);pointer-events:none;
-    transition:opacity .45s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
-  .canvas-object.st-on{opacity:1;transform:none;pointer-events:auto}
-  .canvas-object.st-past{transform:translateY(-46px)}
+    display:flex;justify-content:center;padding:0 32px;rotate:none;translate:0 0;
+    opacity:0;transform:none;pointer-events:none;transition:none;will-change:transform}
+  .canvas-object.st-on{pointer-events:auto}
+  .canvas-flow-base,.canvas-flow-progress{animation-direction:reverse}
   .canvas-object img,.canvas-object:nth-of-type(3) img{height:150px}
   .object-label{font-size:16px}
   .station-points{font-size:14px;max-width:250px;margin-top:10px}
@@ -1485,9 +1484,17 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
     const directions=[[-1,-1],[-.4,1],[.4,-1],[1,1]];
     const smallCanvas=matchMedia('(max-width:700px)').matches;
     const step=Math.min(flowObjects.length-1,Math.floor(clamp((progress-.5)/.44)*flowObjects.length));
+    const travel=clamp((progress-.5)/.44)*flowObjects.length;
     flowObjects.forEach((object,index)=>{
-      if(smallCanvas){object.style.transform='';object.style.opacity='';
-        object.classList.toggle('st-on',index===step);object.classList.toggle('st-past',index<step);return;}
+      if(smallCanvas){
+        const phase=(reducedMotion.matches?step:travel)-index;
+        const w=canvasSize.introWidth||canvasStartScreen.clientWidth;
+        object.style.transform=`translate3d(${-phase*w}px,0,0)`;
+        object.style.opacity=String(clamp(1-Math.max(0,Math.abs(phase)-.15)/.85));
+        object.classList.toggle('st-on',phase>=-.5&&phase<.5);
+        object.classList.toggle('st-past',phase>=.5);
+        object.style.pointerEvents=phase>=-.45&&phase<.45?'auto':'none';
+        return;}
       object.classList.remove('st-on','st-past');
       const amount=reducedMotion.matches?Number(reveal>.5):smooth(clamp((reveal-index*.035)/.88));
       const [x,y]=directions[index];
