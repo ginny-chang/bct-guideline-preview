@@ -830,14 +830,6 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
   .station-points{font-size:14px;max-width:250px;margin-top:10px}
   .canvas-object{padding:0 32px}
   .canvas-object.st-on .station-points li{opacity:1;translate:0 0}
-  .cv-dots{position:absolute;left:50%;bottom:26px;translate:-50% 0;z-index:4;display:flex;align-items:center;gap:22px}
-  .cv-dots::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;
-    background:rgba(26,26,26,.13);border-radius:1px}
-  .cv-dots button{position:relative;z-index:1;width:11px;height:11px;padding:0;border:none;border-radius:50%;cursor:pointer;
-    background:#b8b0a2;transition:background .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s cubic-bezier(.22,.61,.36,1)}
-  .cv-dots button::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
-  .cv-dots button.on{background:var(--blue);
-    box-shadow:0 0 0 3px var(--paper),0 0 0 6px rgba(0,146,215,.35),0 0 0 9px rgba(0,146,215,.12)}
 }
 @media(prefers-reduced-motion:reduce){.canvas-object{transition:none}}
 
@@ -1014,12 +1006,6 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
   <article class="canvas-object"><div class="st"><img src="assets/process-canvas/prototype.webp" alt="" loading="lazy"><span class="object-label">Prototype</span><ul class="station-points"><li>Build faster with AI.</li><li>Test ideas in the browser.</li><li>Hand off ready-to-use assets.</li></ul><div class="st-ai"><div class="st-ai-i"><div class="st-ai-h"><code data-noi18n>/export-assets</code><span class="st-kind" data-noi18n>Skill</span></div><p>Names every icon in Figma and sets export formats, ready for handoff.</p></div><div class="st-ai-i is-wip"><div class="st-ai-h"><code data-noi18n>/prototype-starter</code><span class="st-kind" data-noi18n>Skill</span></div><p>Starts every prototype on the same single-file base and our own components.</p></div></div></div></article>
   <article class="canvas-object"><div class="st"><img src="assets/process-canvas/verify.webp" alt="" loading="lazy"><span class="object-label">Verify</span><ul class="station-points"><li>Test with real users.</li><li>Audit every screen.</li><li>Fix what matters before launch.</li></ul><div class="st-ai"><div class="st-ai-i is-wip"><div class="st-ai-h"><code data-noi18n>/ui-critique</code><span class="st-kind" data-noi18n>Skill</span></div><p>Two blind AI reviewers: one judges, one measures. Only issues both confirm make the report.</p></div><div class="st-ai-i is-wip"><div class="st-ai-h"><code data-noi18n>prototype-qa</code><span class="st-kind" data-noi18n>Agent</span></div><p>Checks every prototype change on its own: screenshots, contrast and layout.</p></div></div></div></article>
  </div>
-  <div class="cv-dots" aria-label="Steps">
-    <button type="button" aria-label="Insight" class="on"></button>
-    <button type="button" aria-label="Figure out"></button>
-    <button type="button" aria-label="Prototype"></button>
-    <button type="button" aria-label="Verify"></button>
-  </div>
  </div></div>
 </section>
 
