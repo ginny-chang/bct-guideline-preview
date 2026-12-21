@@ -349,6 +349,7 @@ section{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:72px}
 .office-hero .hero-outcome{color:#2A323D}
 @media(max-width:760px){
  .office-hero .hero-top{gap:20px}
+ .office-hero .hero-intro{font-size:var(--text-small)}
  .office-hero .office-backdrop{object-position:50% bottom}
  .office-hero::before{background:linear-gradient(180deg,#fffdf9d9 0%,#fffdf9b3 36%,#fffdf92b 58%,transparent 75%)}
 }
@@ -369,6 +370,8 @@ section{padding:clamp(72px,10vw,140px) 0;scroll-margin-top:72px}
 .wwd-visual .graphic img{object-fit:contain}
 .wwd-visual .graphic.flir-g{background:linear-gradient(180deg,#12121C 0%,#0B0B13 60%,#08080F 100%)}
 .svc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.svc-tabbar{display:none}
+.svc-panel-title{display:none}
 .svc{flex:0 0 auto;scroll-margin-top:110px;border-bottom:1px solid var(--sand);padding:22px 0}
 .svc.active{flex-grow:1}
 .svc:first-child{border-top:1px solid var(--sand)}
@@ -556,16 +559,25 @@ footer .fine{max-width:1080px;margin:0 auto;font-size:10pt;color:#5d6673}
 #capabilities .wwd-visual .svc-image{height:100%;min-height:0}
 
 @media(max-width:760px){
-  #capabilities{--section-pad:28px}
+  #capabilities{--section-pad:28px;min-height:0;display:block}
   #capabilities .wwd-head h2{font-size:var(--text-subheading);margin-top:8px}
-  #capabilities .wwd-showcase{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:16px;min-height:0}
-  #capabilities .wwd-head{grid-column:1;grid-row:1;margin-bottom:12px}
+  #capabilities .wwd-showcase{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;gap:16px;min-height:0}
+  #capabilities .wwd-head{grid-column:1;grid-row:1;margin-bottom:4px}
+  #capabilities .svc-tabbar{grid-column:1;grid-row:2;display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:2px 0 4px}
+  #capabilities .svc-tabbar::-webkit-scrollbar{display:none}
+  #capabilities .svc-tabbar h3{margin:0;flex:0 0 auto;scroll-snap-align:start}
+  #capabilities .svc-tabbar .svc-toggle{width:auto;padding:8px 16px;border:1px solid var(--sand);border-radius:999px;background:#fff;color:var(--ink-2);white-space:nowrap}
+  #capabilities .svc-tabbar .svc-toggle::after{content:none}
+  #capabilities .svc-tabbar .svc-number{display:none}
+  #capabilities .svc-tabbar .svc-title{gap:0}
+  #capabilities .svc-tabbar .svc-toggle[aria-expanded="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   #capabilities .svc-list{grid-column:1;grid-row:3}
-  #capabilities .wwd-visual{grid-column:1;grid-row:2}
-  #capabilities .wwd-visual{height:88vw}
-  #capabilities .wwd-visual .svc-image{height:100%;min-height:0;padding:12px}
-  #capabilities .svc{padding:12px 0}
-  #capabilities .svc-detail{padding-top:12px}
+  #capabilities .svc{border:0;padding:0}
+  #capabilities .svc:first-child{border-top:0}
+  #capabilities .svc-panel-title{display:block;margin:4px 0 8px;font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+  #capabilities .svc-detail{padding-top:4px}
+  #capabilities .wwd-visual{grid-column:1;grid-row:4;height:auto;aspect-ratio:1;margin-top:8px}
+  #capabilities .wwd-visual .svc-image{height:100%;min-height:0;padding:0}
   #capabilities .svc-offerings{margin-top:14px;gap:6px}
   #capabilities .svc-offerings .rs-jump{display:inline-block;padding:7px 0}
 }
@@ -805,29 +817,29 @@ html[lang="zh-Hant"] #navmenu{gap:26px}
 .studio-canvas.cv-on .station-points li:nth-child(3){transition-delay:.44s}
 @media(prefers-reduced-motion:reduce){.station-points li{opacity:1;translate:none}}
 
-/* Mobile canvas: intro, then the four stations in normal document flow. */
+/* Mobile canvas: page scroll steps through the stations vertically; dots ride a dashed rail */
 .cv-dots{display:none}
 @media(max-width:700px){
-  .canvas-start{height:auto}
-  .canvas-start-screen{position:relative;top:auto;height:auto;overflow:visible;
-    display:flex;flex-direction:column;border-radius:28px;padding:8px 0 28px}
-  .canvas-start .process-intro{position:relative;inset:auto;display:flex;flex-direction:column;
-    align-items:center;min-height:0;padding:36px 20px 8px}
-  .process-topics{position:static;inset:auto;display:flex;flex-wrap:wrap;justify-content:center;
-    gap:8px;width:100%;max-width:100%;margin:22px 0 0;order:2}
-  .process-topic{position:static;left:auto;top:auto;transform:none!important;opacity:1!important;
-    white-space:normal;max-width:100%}
-  .canvas-flow{display:none}
-  .canvas-start-screen .studio-canvas{position:relative;inset:auto;height:auto;min-height:0;opacity:1;
-    display:flex;flex-direction:column;align-items:center;gap:48px;padding:20px 16px 0}
-  .canvas-object{position:relative!important;left:auto!important;right:auto!important;top:auto!important;
-    width:100%!important;max-width:340px;opacity:1!important;transform:none!important;
-    pointer-events:auto;padding:0;display:flex;justify-content:center}
+  .canvas-start{height:460svh}
+  .canvas-object{position:absolute!important;left:0!important;right:0;top:13%!important;width:100%!important;max-width:none;
+    display:flex;justify-content:center;padding:0 40px 0 56px;rotate:none;translate:0 0;
+    opacity:0;transform:translateY(46px);pointer-events:none;
+    transition:opacity .45s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
+  .canvas-object.st-on{opacity:1;transform:none;pointer-events:auto}
+  .canvas-object.st-past{transform:translateY(-46px)}
   .canvas-object img,.canvas-object:nth-of-type(3) img{height:150px}
   .object-label{font-size:16px}
-  .station-points{font-size:14px;max-width:280px;margin-top:10px}
-  .station-points li{opacity:1;translate:none}
-  .cv-dots{display:none}
+  .station-points{font-size:14px;max-width:250px;margin-top:10px}
+  .canvas-object{padding:0 32px}
+  .canvas-object.st-on .station-points li{opacity:1;translate:0 0}
+  .cv-dots{position:absolute;left:50%;bottom:26px;translate:-50% 0;z-index:4;display:flex;align-items:center;gap:22px}
+  .cv-dots::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;
+    background:rgba(26,26,26,.13);border-radius:1px}
+  .cv-dots button{position:relative;z-index:1;width:11px;height:11px;padding:0;border:none;border-radius:50%;cursor:pointer;
+    background:#b8b0a2;transition:background .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s cubic-bezier(.22,.61,.36,1)}
+  .cv-dots button::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+  .cv-dots button.on{background:var(--blue);
+    box-shadow:0 0 0 3px var(--paper),0 0 0 6px rgba(0,146,215,.35),0 0 0 9px rgba(0,146,215,.12)}
 }
 @media(prefers-reduced-motion:reduce){.canvas-object{transition:none}}
 
@@ -1046,7 +1058,8 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
 <div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#e2e8f4,#d6dadf)"><div class="rs-art rs-bleed"><img src="assets/officepower-2.webp" srcset="assets/officepower-2.webp 1080w, assets/officepower-2-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="The Office Power leave request app built on top of the AI office" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">Idea to live.<span>In 15 minutes.</span></p></div></div>
 <div class="rs-slide" aria-hidden="true" style="background:linear-gradient(#d5d9e1,#d0d4da)"><img class="rs-fill" src="assets/officepower-3.webp" srcset="assets/officepower-3.webp 1080w, assets/officepower-3-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="" aria-hidden="true" decoding="async" loading="lazy"><div class="rs-art"><img src="assets/officepower-3.webp" srcset="assets/officepower-3.webp 1080w, assets/officepower-3-1600.webp 1600w" sizes="(max-width:760px) 100vw, 52vw" alt="A network of AI employees at their desks, linked to one server" width="1080" height="1080" decoding="async" loading="lazy"><p class="rs-t">Not a chatbot.<span>An AI workforce.</span></p><div class="rs-kpis"><div><b>15<small>min</small></b><span>to launch</span></div><div><b>24/7</b><span>always on</span></div><div><b>100<small>%</small></b><span>budget control</span></div></div></div></div>
 </div><div class="rs-nav"><button type="button" class="rs-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="rs-count" data-noi18n aria-live="polite">1 / 3</span><button type="button" class="rs-next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div></figure></div>
-      <ol class="svc-list"><li class="svc active" id="service-research"><h3><button class="svc-toggle" id="svc-toggle-0" aria-expanded="true" aria-controls="svc-detail-0"><span class="svc-title"><span class="svc-number" aria-hidden="true">01</span><span>Research</span></span></button></h3><div class="svc-detail" id="svc-detail-0" role="region" aria-labelledby="svc-toggle-0"><p>Find the right problem to solve. We explore user needs, review existing experiences and test assumptions to help teams decide what matters most—and where to go next.</p><ul class="svc-offerings" aria-label="Research services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="research">UX Research</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="usability">Usability Testing</button></li></ul></div></li><li class="svc" id="service-ui"><h3><button class="svc-toggle" id="svc-toggle-1" aria-expanded="false" aria-controls="svc-detail-1"><span class="svc-title"><span class="svc-number" aria-hidden="true">02</span><span>Design</span></span></button></h3><div class="svc-detail" id="svc-detail-1" role="region" aria-labelledby="svc-toggle-1" hidden><p>Make complex products feel simple. We turn insights into clear interfaces, reusable design systems and interactive prototypes, helping teams align on the experience before development begins.</p><ul class="svc-offerings" aria-label="Design services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="mockups">Mockups</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="prototype">Prototype</button></li></ul></div></li><li class="svc" id="service-inhouse"><h3><button class="svc-toggle" id="svc-toggle-2" aria-expanded="false" aria-controls="svc-detail-2"><span class="svc-title"><span class="svc-number" aria-hidden="true">03</span><span>In-house</span></span></button></h3><div class="svc-detail" id="svc-detail-2" role="region" aria-labelledby="svc-toggle-2" hidden><p>We design for our own teams, too. From the BCT Website and presentation decks to Weekday, our work spans brand communication and tools for everyday work. We also explore AI products through Office Power, bringing AI agents into the workplace.</p><ul class="svc-offerings" aria-label="In-house services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="weekday">Weekday App</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="office">Office Power - AI product</button></li></ul></div></li></ol>
+      <div class="svc-tabbar" role="tablist" aria-label="What we do"></div>
+      <ol class="svc-list"><li class="svc active" id="service-research"><h3><button class="svc-toggle" id="svc-toggle-0" aria-expanded="true" aria-controls="svc-detail-0"><span class="svc-title"><span class="svc-number" aria-hidden="true">01</span><span>Research</span></span></button></h3><div class="svc-detail" id="svc-detail-0" role="region" aria-labelledby="svc-toggle-0"><p class="svc-panel-title">Research</p><p>Find the right problem to solve. We explore user needs, review existing experiences and test assumptions to help teams decide what matters most—and where to go next.</p><ul class="svc-offerings" aria-label="Research services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="research">UX Research</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="usability">Usability Testing</button></li></ul></div></li><li class="svc" id="service-ui"><h3><button class="svc-toggle" id="svc-toggle-1" aria-expanded="false" aria-controls="svc-detail-1"><span class="svc-title"><span class="svc-number" aria-hidden="true">02</span><span>Design</span></span></button></h3><div class="svc-detail" id="svc-detail-1" role="region" aria-labelledby="svc-toggle-1" hidden><p class="svc-panel-title">Design</p><p>Make complex products feel simple. We turn insights into clear interfaces, reusable design systems and interactive prototypes, helping teams align on the experience before development begins.</p><ul class="svc-offerings" aria-label="Design services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="mockups">Mockups</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="prototype">Prototype</button></li></ul></div></li><li class="svc" id="service-inhouse"><h3><button class="svc-toggle" id="svc-toggle-2" aria-expanded="false" aria-controls="svc-detail-2"><span class="svc-title"><span class="svc-number" aria-hidden="true">03</span><span>In-house</span></span></button></h3><div class="svc-detail" id="svc-detail-2" role="region" aria-labelledby="svc-toggle-2" hidden><p class="svc-panel-title">In-house</p><p>We design for our own teams, too. From the BCT Website and presentation decks to Weekday, our work spans brand communication and tools for everyday work. We also explore AI products through Office Power, bringing AI agents into the workplace.</p><ul class="svc-offerings" aria-label="In-house services"><li><button type="button" class="rs-jump" data-slide="0" data-rs="weekday">Weekday App</button></li><li><button type="button" class="rs-jump" data-slide="0" data-rs="office">Office Power - AI product</button></li></ul></div></li></ol>
     </div>
   </div>
 </section>
@@ -1325,6 +1338,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
   const svcItems = [...document.querySelectorAll('.svc')];
   const svcVisuals = [...document.querySelectorAll('.wwd-visual figure')];
   const svcMotions = new Map();
+  const buttonFor = item => document.querySelector('[aria-controls="'+item.querySelector('.svc-detail').id+'"]');
   const activateSvc = index => {
     if(svcItems[index].classList.contains('active'))return;
     const before=svcItems.map(item=>item.getBoundingClientRect().height);
@@ -1332,7 +1346,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
     svcMotions.clear();
     svcItems.forEach((item,i) => {
       item.classList.toggle('active',i===index);
-      item.querySelector('button').setAttribute('aria-expanded',String(i===index));
+      buttonFor(item).setAttribute('aria-expanded',String(i===index));
       item.querySelector('.svc-detail').hidden=i!==index;
       svcVisuals[i].classList.toggle('active',i===index);
       svcVisuals[i].setAttribute('aria-hidden',String(i!==index));
@@ -1340,6 +1354,12 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
     /* reopening a panel always starts its default story from slide 1, auto-advancing again */
     svcVisuals.forEach((f,i)=>{ if(i!==index) f.querySelectorAll('video').forEach(v=>v.pause()); });
     svcVisuals[index].querySelectorAll('.rs').forEach((rs,k)=>{ rs.hidden=k>0; const r=rsReset.get(rs); if(r) r(); });
+    if(matchMedia('(max-width:760px)').matches){
+      const btn=buttonFor(svcItems[index]), bar=btn.closest('.svc-tabbar');
+      if(bar){const b=btn.getBoundingClientRect(), r=bar.getBoundingClientRect();
+        bar.scrollBy({left:b.left-r.left-(r.width-b.width)/2,behavior:'smooth'});}
+      return;
+    }
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       const after=svcItems.map(item=>item.getBoundingClientRect().height);
       svcItems.forEach((item,i)=>{
@@ -1359,9 +1379,20 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
       if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
       e.preventDefault();
       const next=e.key==='Home'?0:e.key==='End'?svcItems.length-1:(index+(e.key==='ArrowDown'?1:-1)+svcItems.length)%svcItems.length;
-      activateSvc(next);svcItems[next].querySelector('button').focus();
+      activateSvc(next);buttonFor(svcItems[next]).focus();
     });
   });
+  const svcTabbar=document.querySelector('.svc-tabbar');
+  const placeSvcTabs=()=>{
+    const mobile=matchMedia('(max-width:760px)').matches;
+    svcItems.forEach(item=>{
+      const h3=buttonFor(item).closest('h3');
+      if(mobile)svcTabbar.appendChild(h3);
+      else item.insertBefore(h3,item.querySelector('.svc-detail'));
+    });
+  };
+  placeSvcTabs();
+  matchMedia('(max-width:760px)').addEventListener('change',placeSvcTabs);
   const svcFromHash=()=>{const i=svcItems.findIndex(item=>'#'+item.id===location.hash);if(i>=0)activateSvc(i);};
   addEventListener('hashchange',svcFromHash);svcFromHash();
 
@@ -1433,22 +1464,6 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
   let canvasVisual=null;
   const syncCanvasFlow = () => {
     canvasFrame = 0;
-    if(matchMedia('(max-width:700px)').matches){
-      canvasIntro.style.opacity='';
-      canvasIntro.style.visibility='';
-      canvasIntro.setAttribute('aria-hidden','false');
-      canvasIntroTags.forEach(tag=>{tag.style.transform='';tag.style.opacity='';});
-      canvas.style.opacity='';
-      canvas.inert=false;
-      canvas.classList.add('cv-on');
-      flowObjects.forEach(object=>{
-        object.style.transform='';
-        object.style.opacity='';
-        object.classList.add('st-on');
-        object.classList.remove('st-past');
-      });
-      return;
-    }
     const target=clamp((72-canvasStart.getBoundingClientRect().top)/Math.max(1,canvasStart.offsetHeight-canvasSize.introHeight));
     if(canvasVisual===null||reducedMotion.matches)canvasVisual=target;
     canvasVisual+=(target-canvasVisual)*.16;
@@ -1459,9 +1474,10 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
     canvasIntro.style.opacity=1-smooth(clamp((progress-.3)/.2));
     canvasIntro.style.visibility=progress>.52?'hidden':'visible';
     canvasIntro.setAttribute('aria-hidden',String(progress>.52));
+    const tagSpread=matchMedia('(max-width:700px)').matches?0.68:1;
     canvasIntroTags.forEach((tag,index) => {
       const amount = smooth(clamp((gather-(index%4)*.035)/.895));
-      tag.style.transform = `translate(-50%,-50%) translate(${tag.dataset.x*canvasSize.introWidth/100*(1-amount)}px,${tag.dataset.y*canvasSize.introHeight/100*(1-amount)}px) rotate(${tag.dataset.rotation*(1-amount)}deg) scale(${1-amount*.65})`;
+      tag.style.transform = `translate(-50%,-50%) translate(${tag.dataset.x*canvasSize.introWidth/100*(1-amount)*tagSpread}px,${tag.dataset.y*canvasSize.introHeight/100*(1-amount)*tagSpread}px) rotate(${tag.dataset.rotation*(1-amount)}deg) scale(${1-amount*.65})`;
       tag.style.opacity = 1-smooth(clamp(amount/.82));
     });
     canvas.style.opacity=reveal;
