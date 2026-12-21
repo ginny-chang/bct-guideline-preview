@@ -1474,10 +1474,9 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
     canvasIntro.style.opacity=1-smooth(clamp((progress-.3)/.2));
     canvasIntro.style.visibility=progress>.52?'hidden':'visible';
     canvasIntro.setAttribute('aria-hidden',String(progress>.52));
-    const tagSpread=matchMedia('(max-width:700px)').matches?0.68:1;
     canvasIntroTags.forEach((tag,index) => {
       const amount = smooth(clamp((gather-(index%4)*.035)/.895));
-      tag.style.transform = `translate(-50%,-50%) translate(${tag.dataset.x*canvasSize.introWidth/100*(1-amount)*tagSpread}px,${tag.dataset.y*canvasSize.introHeight/100*(1-amount)*tagSpread}px) rotate(${tag.dataset.rotation*(1-amount)}deg) scale(${1-amount*.65})`;
+      tag.style.transform = `translate(-50%,-50%) translate(${tag.dataset.x*canvasSize.introWidth/100*(1-amount)}px,${tag.dataset.y*canvasSize.introHeight/100*(1-amount)}px) rotate(${tag.dataset.rotation*(1-amount)}deg) scale(${1-amount*.65})`;
       tag.style.opacity = 1-smooth(clamp(amount/.82));
     });
     canvas.style.opacity=reveal;
