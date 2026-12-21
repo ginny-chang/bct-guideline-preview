@@ -63,9 +63,9 @@
     opacity:0;transform:translateY(calc(-50% + 22px));
     transition:opacity .55s var(--ease),transform .65s var(--ease)}
   .caption.on{opacity:1;transform:translateY(-50%)}
-  .caption .num{font-size:12.5px;letter-spacing:.3em;color:#939698;font-weight:600;margin-bottom:10px}
+  .caption .num{font-size:10pt;letter-spacing:.3em;color:#939698;font-weight:600;margin-bottom:10px}
   .caption .kick,#finale .kick{display:inline-block;position:relative;background:var(--blue);color:#fff;
-    font-size:10px;letter-spacing:0;font-weight:700;
+    font-size:10pt;letter-spacing:0;font-weight:700;
     padding:5px 11px;border-radius:999px;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,146,215,.26);
     opacity:0;transform:translateY(14px) scale(.5);transform-origin:left center}
   .caption .kick::after,#finale .kick::after{content:"";position:absolute;left:13px;bottom:-4px;width:8px;height:8px;
@@ -80,7 +80,7 @@
   .caption h2 .en{display:block;font-weight:500;font-size:.6em;color:#626769;margin-top:8px}
   .caption p{margin-top:16px;font-size:clamp(14.5px,1.4vw,17px);line-height:1.75;color:#454a4d;max-width:44ch}
   .caption .chips{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
-  .caption .chip{background:#fff;color:#454a4d;font-size:12.5px;font-weight:600;
+  .caption .chip{background:#fff;color:#454a4d;font-size:10pt;font-weight:600;
     padding:6px 14px;border-radius:999px;box-shadow:0 3px 12px rgba(20,40,60,.10)}
 
   /* finale card = same left-rail style as the station captions */
@@ -217,7 +217,7 @@
   #nav .navdrop.shut .caret,
   #nav .navdrop.shut:hover .caret,
   #nav .navdrop.shut:focus-within .caret{transform:none}
-  #nav .dropmenu a{color:#3b4144;font-size:13px;font-weight:500;text-align:left;margin:0;
+  #nav .dropmenu a{color:#3b4144;font-size:10pt;font-weight:500;text-align:left;margin:0;
     padding:10px 18px;border-radius:12px;white-space:nowrap;
     transition:color .18s var(--ease),background .18s var(--ease),opacity .3s var(--ease),transform .3s var(--ease);
     opacity:0;transform:translateY(-7px)}
@@ -227,7 +227,7 @@
   #nav .dropmenu .soon,#navmenu .nm-sub .soon{display:flex;align-items:center;justify-content:space-between;gap:8px;
     cursor:default;pointer-events:none;opacity:.5}
   #navmenu .nm-sub .soon{justify-content:flex-start}
-  #nav .soon-tag,#navmenu .soon-tag{font-style:normal;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  #nav .soon-tag,#navmenu .soon-tag{font-style:normal;font-size:10pt;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
     padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.08);color:#939698;white-space:nowrap}
   #nav .dropmenu a:nth-child(1){transition-delay:0s,0s,.04s,.04s}
   #nav .dropmenu a:nth-child(2){transition-delay:0s,0s,.08s,.08s}
@@ -236,7 +236,7 @@
   #nav .dropmenu a:nth-child(5){transition-delay:0s,0s,.20s,.20s}
   #nav .dropmenu a:nth-child(6){transition-delay:0s,0s,.24s,.24s}
   #nav .dropmenu a:nth-child(7){transition-delay:0s,0s,.28s,.28s}
-  #nav .cta{font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);
+  #nav .cta{font-size:10pt;font-weight:700;color:#fff;background:var(--blue);
     text-decoration:none;padding:7px 15px;border-radius:999px;white-space:nowrap;
     transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
   #nav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,146,215,.35)}
@@ -264,17 +264,17 @@
     box-shadow:0 0 0 3px var(--paper),0 0 0 6px rgba(0,146,215,.35),0 0 0 9px rgba(0,146,215,.12)}
   #dots button::before{content:attr(data-label);position:absolute;bottom:22px;left:50%;
     transform:translateX(-50%) translateY(6px);background:#fff;color:var(--ink);
-    font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:999px;white-space:nowrap;
+    font-weight:700;font-size:10pt;padding:6px 14px;border-radius:999px;white-space:nowrap;
     box-shadow:0 4px 16px rgba(20,40,60,.16);opacity:0;pointer-events:none;
     transition:opacity .3s var(--ease),transform .3s var(--ease)}
   #dots button.on::before,#dots button:hover::before{opacity:1;transform:translateX(-50%) translateY(0)}
   @media(max-width:760px){#dots button::before{display:none}}   /* mobile: no white scene-label tooltip */
   #skip{display:none !important}  /* hidden for now (per request) — JS hooks stay intact */
-  #skip{position:fixed;right:22px;bottom:22px;z-index:10;font-size:13px;font-weight:700;
+  #skip{position:fixed;right:22px;bottom:22px;z-index:10;font-size:10pt;font-weight:700;
     color:var(--blue-deep);background:rgba(255,255,255,.85);border:1.5px solid rgba(0,66,183,.3);
     padding:9px 18px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px)}
   #hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9;
-    color:#fff;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+    color:#fff;font-size:10pt;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
     text-shadow:0 1px 10px rgba(10,30,50,.6);opacity:.95;transition:opacity .4s;pointer-events:none}
   #hint .mouse{width:16px;height:26px;border:2px solid #fff;border-radius:10px;margin:0 auto 5px;position:relative}
   #hint .mouse::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;
@@ -391,7 +391,7 @@
   .chero .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
   .chero:hover .im img{transform:scale(1.04)}
   .chero .cb{padding:16px 20px 20px}
-  .chero .tag{font-size:12px;font-weight:700;letter-spacing:.06em;color:#bfe4f5}
+  .chero .tag{font-size:10pt;font-weight:700;letter-spacing:.06em;color:#bfe4f5}
   .chero h3{font-size:22px;margin:6px 0 7px;font-weight:700}
   .chero h3 .arr{font-weight:400;color:#bfe4f5}
   .chero p{font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.9);max-width:34ch}
@@ -411,7 +411,7 @@
   .ccard .cc-desc{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.85);
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .ccard .cc-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-  .ccard .cc-pills i{font-style:normal;font-size:11.5px;font-weight:500;color:#fff;white-space:nowrap;
+  .ccard .cc-pills i{font-style:normal;font-size:10pt;font-weight:500;color:#fff;white-space:nowrap;
     border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 12px}
   /* The section's original choreography (big NOVA card docking centre stage,
      the six project cards bursting into a ring around it) was built around
@@ -447,12 +447,12 @@
   .step2 summary{list-style:none;cursor:pointer;font-weight:700;font-size:15px;position:relative;padding-right:18px}
   .step2 summary::-webkit-details-marker{display:none}
   .step2 summary::before{counter-increment:st;content:counter(st,decimal-leading-zero);display:block;
-    font-size:12px;color:var(--blue);font-weight:700;margin-bottom:6px}
+    font-size:10pt;color:var(--blue);font-weight:700;margin-bottom:6px}
   .step2 summary::after{content:"+";position:absolute;right:0;top:0;color:var(--blue);font-weight:600;
     transition:transform .25s var(--ease)}
   .step2[open] summary::after{transform:rotate(45deg)}
-  .step2 .one{font-size:13px;color:#454a4d;margin-top:6px;line-height:1.55;font-weight:400}
-  .step2 ul{margin:10px 0 0 16px;font-size:12.5px;color:#626769;line-height:1.75}
+  .step2 .one{font-size:10pt;color:#454a4d;margin-top:6px;line-height:1.55;font-weight:400}
+  .step2 ul{margin:10px 0 0 16px;font-size:10pt;color:#626769;line-height:1.75}
   /* ---------- process: clay production line (stats woven in as milestones) ---------- */
   #proc{position:relative;height:230vh}
   #proc .procpin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;
@@ -476,13 +476,13 @@
   #proc .stn .ic{width:clamp(70px,7vw,96px);aspect-ratio:1;margin:0 auto;border-radius:22%;
     background:#fff center/cover;box-shadow:0 8px 20px rgba(20,40,60,.16);border:3px solid #fff}
   #proc .stn .lbl{position:absolute;left:50%;transform:translateX(-50%);width:136px;top:calc(50% + 62px)}
-  #proc .stn .no{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--blue)}
+  #proc .stn .no{font-style:normal;font-size:10pt;font-weight:700;letter-spacing:.12em;color:var(--blue)}
   #proc .stn b{display:block;font-size:14px;line-height:1.2;margin:3px 0 4px;letter-spacing:-.01em}
-  #proc .stn span{font-size:11px;line-height:1.45;color:#626769}
+  #proc .stn span{font-size:10pt;line-height:1.45;color:#626769}
   /* milestone stat flags floating above the rail */
   #proc .mile{position:absolute;transform:translateX(-50%) translateY(8px);opacity:0;
     transition:opacity .5s var(--ease),transform .5s var(--ease);white-space:nowrap;
-    font-size:13px;font-weight:700;color:var(--ink);background:#fff;border:1px solid #ece6da;
+    font-size:10pt;font-weight:700;color:var(--ink);background:#fff;border:1px solid #ece6da;
     border-radius:99px;padding:7px 14px;box-shadow:0 6px 16px rgba(20,40,60,.10)}
   #proc .mile.on{opacity:1;transform:translateX(-50%) translateY(0)}
   #proc .mile b{color:var(--blue-deep)}
@@ -496,7 +496,7 @@
   #proc.pstatic .stn{position:static;transform:none;opacity:1;width:auto;display:flex;gap:16px;align-items:center;text-align:left}
   #proc.pstatic .stn .ic{margin:0;flex-shrink:0}
   #proc.pstatic .stn .lbl{position:static;transform:none;width:auto;top:auto;bottom:auto}
-  #proc.pstatic .stn b{font-size:16px}#proc.pstatic .stn span{font-size:13px}
+  #proc.pstatic .stn b{font-size:16px}#proc.pstatic .stn span{font-size:10pt}
   /* ---------- client / product logo marquee (from Janet's dark site, re-inked for paper) ---------- */
   .logos-wrap{height:96px;
     overflow:hidden;display:flex;align-items:center;position:relative;background:transparent}
@@ -542,7 +542,7 @@
     transition:opacity .7s var(--ease),transform .8s var(--ease)}
   #svc.svcin .svcline .sl-a{opacity:1;transform:none;transition-delay:.1s}
   #svc.svcin .svcline .sl-b{opacity:1;transform:none;transition-delay:.42s}
-  .svcpill{position:absolute;z-index:5;background:#191d1f;color:#fff;font-size:13px;font-weight:700;
+  .svcpill{position:absolute;z-index:5;background:#191d1f;color:#fff;font-size:10pt;font-weight:700;
     font-style:normal;line-height:1;padding:8px 14px;border-radius:999px;white-space:nowrap;
     box-shadow:0 10px 26px rgba(20,40,60,.2);opacity:0;transform:translateY(16px) scale(.5) rotate(var(--tr,0deg))}
   .svcpill::after{content:"";position:absolute;left:16px;bottom:-4px;width:10px;height:10px;
@@ -593,7 +593,7 @@
     background-size:cover;background-position:center;overflow:hidden;z-index:2}
   .scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;
     z-index:0;pointer-events:none}
-  .scard .no{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;opacity:.85;color:#191d1f}
+  .scard .no{font-style:normal;font-size:10pt;font-weight:700;letter-spacing:.14em;opacity:.85;color:#191d1f}
   .scard b{position:relative;z-index:2;font-size:16px;line-height:1.25;letter-spacing:-.01em;margin-top:3px;color:#191d1f}
   .c1{background:#e8996b url("assets/svc/svc1.jpg?v=7")}
   .c2{background:#e3c065 url("assets/svc/svc2-2.webp?v=7")}
@@ -619,10 +619,10 @@
     #svc{height:auto!important;padding:0!important}
     #svc .svcpin{position:static;height:auto;overflow:visible;display:block}
     #svc .svcstage{position:relative;width:auto;height:auto;margin:0}
-    /* 1 — STATEMENT is its own full-height screen; scroll cue points into Six ways */
+    /* 1 — statement sits under the nav and hands straight off to Six ways */
     #svc .svcline{position:relative!important;transform:none!important;left:auto;top:auto;width:auto;margin:0!important;
-      min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-      padding:0 8vw;font-size:clamp(24px,6.6vw,42px);line-height:1.26;opacity:1!important}
+      min-height:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
+      padding:96px 8vw 20px;font-size:clamp(24px,6.6vw,42px);line-height:1.26;opacity:1!important}
     #svc .svcline .sl-a,#svc .svcline .sl-b{opacity:1!important;transform:none!important}
     #svc .svcpill{display:none!important}
     /* mini clay-card deck after "it" — portrait cards (3:4) like the real service cards */
@@ -643,9 +643,11 @@
     #svc .svcpanel{display:none}
     #svc .svccards{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;pointer-events:auto;margin:0 max(32px, 6vw);padding-bottom:20px}
     #svc .scard{position:relative!important;width:auto;aspect-ratio:1/1;transform:none!important;opacity:1!important;
-      justify-content:flex-end;padding:12px;border-radius:15px;background-position:center 108%}   /* lift the clay subject up, clear of the bottom title */
-  #svc .scard.c3{background-position:center 92%}   /* RPA robot sits a touch lower than the rest */
-  #svc .scard.c1{background-position:center 124%}   /* Mobile: push the laptop/phone subject up (c2 keeps centre — the agent scene frames best centred) */
+      justify-content:flex-end;padding:12px;border-radius:15px;background-position:center 100%}
+    /* square crop of a portrait photo: pin the photo to the bottom and scale up so the clay subject sits in the middle, and the colour still fills the card */
+    #svc .scard img{object-fit:cover;object-position:center 100%;transform:scale(1.18);transform-origin:center bottom}
+    #svc .scard.c3{background-position:center 75%}
+    #svc .scard.c3 img{object-position:center 75%;transform:scale(1.04);transform-origin:center center}
     #svc .scard::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1;
       background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.05) 46%,transparent 64%)}
     #svc .scard .no{position:absolute;top:9px;left:12px;z-index:2;color:#fff!important;opacity:.9}
@@ -667,7 +669,7 @@
   #cult{background:var(--paper);
     padding:78px 0 84px;overflow:hidden}
   #cult .cult-center{text-align:center;max-width:820px;margin:50px auto;padding:0 6vw;position:relative;z-index:3}
-  #cult .ctag{position:absolute;z-index:4;background:#191d1f;color:#fff;font-size:13px;font-weight:700;
+  #cult .ctag{position:absolute;z-index:4;background:#191d1f;color:#fff;font-size:10pt;font-weight:700;
     font-style:normal;letter-spacing:.01em;line-height:1;padding:8px 14px;border-radius:999px;white-space:nowrap;
     box-shadow:0 10px 26px rgba(20,40,60,.20);opacity:0;
     transform:translateY(16px) scale(.6) rotate(var(--tr,0deg));
@@ -731,7 +733,7 @@
   .tiletrack .tile:nth-child(8n){--sx:58px;--sy:-74px;--sr:-14deg;--sd:.84s}
   /* ref-style @tag speech bubbles on a few tiles */
   .tile .bub{position:absolute;top:-16px;right:-14px;background:#191d1f;color:#fff;
-    font-size:11px;font-weight:700;font-style:normal;letter-spacing:.02em;line-height:1;
+    font-size:10pt;font-weight:700;font-style:normal;letter-spacing:.02em;line-height:1;
     padding:6px 11px;border-radius:999px;white-space:nowrap;transform:rotate(var(--br,-6deg));z-index:2;
     animation:tilewavebub 5s ease-in-out calc(var(--i,0) * -0.6s) infinite}
   .tile .bub::after{content:"";position:absolute;left:9px;bottom:-4px;width:9px;height:9px;
@@ -768,10 +770,10 @@
   #cta2 a:focus-visible{outline-color:#fff}
   footer{background:#fbfbfa;padding:13px 6vw;font-size:14px;color:#4f5457}   /* same ground as the culture section above */
   footer .cols{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
-  footer h4{font-size:13px;letter-spacing:.08em;color:var(--ink);margin-bottom:10px}
+  footer h4{font-size:10pt;letter-spacing:.08em;color:var(--ink);margin-bottom:10px}
   footer a{display:block;color:#4f5457;text-decoration:none;margin:6px 0}
   footer a:hover{color:var(--blue-deep)}
-  footer .fine{max-width:1080px;margin:0 auto;font-size:12.5px;color:#626769}
+  footer .fine{max-width:1080px;margin:0 auto;font-size:10pt;color:#626769}
   /* Products entrance: copy rises a little further than the site default and
      each panel slides in from the side it sits on, so the row assembles */
   html.js #products .pcopy .rv{transform:translateY(28px)}
@@ -801,7 +803,7 @@
     padding:4px 2px;cursor:pointer;letter-spacing:.04em;transition:color .18s var(--ease)}
   .langsw button:hover{color:var(--blue-deep)}
   .langsw button[aria-current="true"]{color:var(--ink)}
-  .langsw span{color:#c9c3ba;font-size:12px}
+  .langsw span{color:#c9c3ba;font-size:10pt}
   /* reveals: content visible by default — only hidden when JS is live (never ships blank) */
   html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .8s var(--ease);
     transition-delay:var(--d,0s)}
@@ -810,7 +812,7 @@
     html.js .rv{opacity:1;transform:none;transition:none}
     .case,.case img,#cult img,.svc .go{transition:none}
   }
-  #backstory{position:fixed;left:22px;bottom:22px;z-index:10;display:none;font-size:13px;font-weight:700;
+  #backstory{position:fixed;left:22px;bottom:22px;z-index:10;display:none;font-size:10pt;font-weight:700;
     color:var(--blue-deep);background:rgba(255,255,255,.85);border:1.5px solid rgba(0,66,183,.3);
     padding:9px 18px;border-radius:999px;cursor:pointer}
   #backstory{display:none!important}   /* removed per request */

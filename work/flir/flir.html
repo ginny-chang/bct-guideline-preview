@@ -257,8 +257,6 @@
     /* ─── SECTION / CONTAINER ─── */
     .section { padding: 100px 0; }
     .wrap { max-width: 1440px; margin: 0 auto; padding: 0 100px; }
-    .divider { height: 1px; background: var(--bd); }
-
     .sec-label {
       font-size: 0.7rem; font-weight: 600;
       letter-spacing:0; text-transform:none;
@@ -496,16 +494,21 @@
       justify-content: center;
     }
 
-    /* Concentric circles (decorative, left-anchored) */
+    /* Circles sit behind the avatar. The halo is what gets placed;
+       the group only breathes, so the two stay centered together. */
     @keyframes breathe {
-      0%, 100% { transform: translateY(-50%) scale(1);    opacity: 0.55; }
-      50%       { transform: translateY(-50%) scale(1.12); opacity: 0.78; }
+      0%, 100% { transform: scale(1);    opacity: 0.55; }
+      50%       { transform: scale(1.12); opacity: 0.78; }
     }
-    .qc-group {
+    .q-halo {
       position: absolute;
       left: 24px; top: 50%;
       transform: translateY(-50%);
       width: 260px; height: 260px;
+    }
+    .qc-group {
+      position: absolute;
+      inset: 0;
       opacity: 0.55;
       animation: breathe 5s ease-in-out infinite;
       transform-origin: center center;
@@ -516,11 +519,11 @@
     .qc-2 { width: 168px; height: 168px; left: 46px; top: 46px;        background: rgba(0,130,117,0.20); }
     .qc-1 { width: 122px; height: 122px; left: 69px; top: 69px;        background: rgba(0,130,117,0.44); }
 
-    /* Avatar — outside qc-group so opacity:1 is not inherited */
+    /* Avatar — outside qc-group so the breathe opacity is not inherited */
     .q-avatar {
       position: absolute;
-      left: 108px; top: 50%;
-      transform: translateY(-50%);
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
       width: 91px; height: 97px;
       object-fit: cover; z-index: 3;
       opacity: 1;
@@ -596,14 +599,14 @@
     }
     .f-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
     .f-desc { font-size: 14px; line-height: 2; color: rgba(255,255,255,0.45); max-width: 280px; }
-    .f-col h4 { font-size: 10px; font-weight: 700; letter-spacing:0; color: rgba(255,255,255,0.25); text-transform:none; margin-bottom: 18px; font-family:'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif; }
+    .f-col h4 { font-size: 10pt; font-weight: 700; letter-spacing:0; color: rgba(255,255,255,0.25); text-transform:none; margin-bottom: 18px; font-family:'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif; }
     .f-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
     .f-links a { font-size: 14px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; font-family:'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif; }
     .f-links a:hover { color: #fff; }
     .footer-btm { display: flex; justify-content: space-between; align-items: center; }
-    .f-copy, .f-parent { font-size: 12px; color: rgba(255,255,255,0.25); font-family:'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif; }
+    .f-copy, .f-parent { font-size: 10pt; color: rgba(255,255,255,0.25); font-family:'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif; }
   </style>
-<link rel="stylesheet" href="../../bct-system.css?v=pad">
+<link rel="stylesheet" href="../../bct-system.css?v=type10">
 <script src="../../bct-system.js?v=blue" defer></script>
 <style id="bctpage-css">
 /* flir.html — mobile layout fixes */
@@ -650,7 +653,8 @@ body .sec-label,body p.sec-label,body .features .sec-h2{color:var(--lo-line)!imp
   /* DOWNLOADS: stack; avatar above text */
   .stats-combined{grid-template-columns:1fr!important;min-height:0!important}
   .sq-left,.sq-right{padding-left:6vw!important;padding-right:6vw!important;text-align:center}
-  .q-avatar{position:relative!important;top:0!important;left:0!important;right:0!important;transform:none!important;margin:0 auto 14px!important;display:block}
+  .q-halo{position:relative!important;left:auto!important;top:auto!important;transform:none!important;margin:0 auto 14px}
+  .q-avatar{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important}
   .sq-content{position:relative;z-index:1}
 }
 </style>
@@ -790,8 +794,6 @@ body .sec-label,body p.sec-label,body .features .sec-h2{color:var(--lo-line)!imp
   </div>
 </section>
 
-<div class="divider"></div>
-
 
 <!-- ═══════════ MISSION ═══════════ -->
 <section class="section">
@@ -833,8 +835,6 @@ body .sec-label,body p.sec-label,body .features .sec-h2{color:var(--lo-line)!imp
   </div>
 </section>
 
-<div class="divider"></div>
-
 
 <!-- ═══════════ SERVICE CONCEPT ═══════════ -->
 <section class="section service">
@@ -862,7 +862,6 @@ body .sec-label,body p.sec-label,body .features .sec-h2{color:var(--lo-line)!imp
   </div>
 </section>
 
-<div class="divider"></div>
 
 
 <!-- ═══════════ FEATURES ═══════════ -->
@@ -921,7 +920,6 @@ body .sec-label,body p.sec-label,body .features .sec-h2{color:var(--lo-line)!imp
   </div>
 </section>
 
-<div class="divider"></div>
 
 
 <!-- ═══════════ QUOTE + STATS ═══════════ -->
@@ -929,15 +927,15 @@ body .sec-label,body p.sec-label,body .features .sec-h2{color:var(--lo-line)!imp
 
   <!-- Left: Quote -->
   <div class="sq-left reveal">
-    <!-- Concentric circles (breathing animation) -->
-    <div class="qc-group">
-      <div class="qc qc-4"></div>
-      <div class="qc qc-3"></div>
-      <div class="qc qc-2"></div>
-      <div class="qc qc-1"></div>
+    <div class="q-halo">
+      <div class="qc-group">
+        <div class="qc qc-4"></div>
+        <div class="qc qc-3"></div>
+        <div class="qc qc-2"></div>
+        <div class="qc qc-1"></div>
+      </div>
+      <img class="q-avatar" src="FLIR Image/Customer.svg" alt="Vernis Yang">
     </div>
-    <!-- Avatar outside group → full opacity -->
-    <img class="q-avatar" src="FLIR Image/Customer.svg" alt="Vernis Yang">
 
     <!-- Quote content -->
     <div class="sq-content">
@@ -1251,7 +1249,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 <section class="bctworks" id="works">
   <div class="bw-inner">
     <div class="bw-head"><h2>More case studies</h2>
-      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and grow.</p></div>
+      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and&nbsp;grow.</p></div>
     <div class="bw-grid">
       <a class="bw-card" href="../middle-platform/">
         <img src="../Claude/uploads/card_platform.webp?v=2" alt="Middle Platform" loading="lazy">

@@ -149,11 +149,11 @@ body .sec-label{color:var(--blue)!important}
 /* Live paint-color carousel overlaid on the hero customizer window (sizes in vw scale with the image) */
 .paint-cx{position:absolute;inset:0;z-index:3;pointer-events:none}
 .paint-cx *{box-sizing:border-box}
-.pcx-price{position:absolute;color:#0092D7;font-weight:700;font-size:.92vw;line-height:1.15vw;text-align:right;width:4.2vw}
+.pcx-price{position:absolute;color:#0092D7;font-weight:700;font-size:max(10pt,.92vw);line-height:1.2;text-align:right;width:4.2vw}
 .pcx-p1{left:29.4vw;top:20.7vw}
 .pcx-p2{left:29.4vw;top:22.5vw}
 .pcx-chip{position:absolute;left:19.4vw;top:23.2vw;display:flex;align-items:center;gap:.45vw;
-  background:#2a2a30;border-radius:1vw;padding:.28vw .7vw;font-size:.6vw;color:#e6e6ea;line-height:1}
+  background:#2a2a30;border-radius:1vw;padding:.28vw .7vw;font-size:max(10pt,.6vw);color:#e6e6ea;line-height:1}
 .pcx-chip i{width:.72vw;height:.72vw;border-radius:50%;display:block}
 /* depth-stacked paint carousel (all code, no baked image) */
 .pcx-cards{position:absolute;left:18.9vw;top:25.6vw;width:24vw;height:13.8vw}
@@ -384,9 +384,9 @@ body .sec-label{color:var(--blue)!important}
 .case-img img{width:100%;height:100%;object-fit:cover;opacity:0.75;display:block;transition:transform .6s,opacity .3s}
 .case-card:hover .case-img img{transform:scale(1.05);opacity:0.95}
 .case-info{padding:22px 26px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:7px;flex-shrink:0}
-.case-tag{font-size:10px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--accent)}
+.case-tag{font-size:10pt;font-weight:700;letter-spacing:0;text-transform:none;color:var(--accent)}
 .case-name{font-size:17px;font-weight:700;color:#fff}
-.case-go{font-size:13px;font-weight:600;color:var(--dim);display:flex;align-items:center;gap:6px;text-decoration:none;transition:color .2s,gap .2s}
+.case-go{font-size:10pt;font-weight:600;color:var(--dim);display:flex;align-items:center;gap:6px;text-decoration:none;transition:color .2s,gap .2s}
 .case-card:hover .case-go{color:var(--accent);gap:10px}
 .cases-right{display:flex;flex-direction:column;gap:20px}
 .cases-right .case-card{flex:1}
@@ -397,13 +397,13 @@ body .sec-label{color:var(--blue)!important}
 footer{background:#04050d;border-top:1px solid rgba(255,255,255,0.07);padding:64px 80px 32px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
 .f-brand{margin-bottom:16px}
-.f-desc{font-size:13px;color:rgba(255,255,255,0.32);line-height:20px}
-.f-col h4{font-size:11px;font-weight:600;text-transform:none;letter-spacing:0;color:rgba(255,255,255,0.35);margin-bottom:16px}
+.f-desc{font-size:10pt;color:rgba(255,255,255,0.32);line-height:20px}
+.f-col h4{font-size:10pt;font-weight:600;text-transform:none;letter-spacing:0;color:rgba(255,255,255,0.35);margin-bottom:16px}
 .f-links{list-style:none;display:flex;flex-direction:column;gap:10px}
-.f-links a{font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;transition:color .2s}
+.f-links a{font-size:10pt;color:rgba(255,255,255,0.5);text-decoration:none;transition:color .2s}
 .f-links a:hover{color:#fff}
 .footer-btm{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.07);padding-top:24px}
-.f-copy,.f-parent{font-size:12px;color:rgba(255,255,255,0.28)}
+.f-copy,.f-parent{font-size:10pt;color:rgba(255,255,255,0.28)}
 
 /* ============================================================
    Responsive
@@ -438,7 +438,7 @@ footer{background:#04050d;border-top:1px solid rgba(255,255,255,0.07);padding:64
   html{scroll-behavior:auto}
 }
 </style>
-<link rel="stylesheet" href="../../bct-system.css?v=pad">
+<link rel="stylesheet" href="../../bct-system.css?v=type10">
 <script src="../../bct-system.js?v=blue" defer></script>
 <style id="bctpage-css">
 /* custombike — mobile hero, per reference: title on top, then the paint
@@ -936,7 +936,7 @@ body.bct-scale .feat h4{font-size:16px!important;font-weight:600!important}
 <section class="bctworks" id="works">
   <div class="bw-inner">
     <div class="bw-head reveal in"><h2>More case studies</h2>
-      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and grow.</p></div>
+      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and&nbsp;grow.</p></div>
     <div class="bw-grid">
       <a class="bw-card" href="../middle-platform/">
         <img src="uploads/card_platform.webp?v=2" alt="Middle Platform" loading="lazy">

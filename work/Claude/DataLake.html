@@ -157,20 +157,20 @@ footer {
   gap: 40px; margin-bottom: 48px;
 }
 .f-brand { margin-bottom: 16px; }
-.f-desc { font-size: 13px; color: rgba(255,255,255,0.32); line-height: 20px; }
+.f-desc { font-size: 10pt; color: rgba(255,255,255,0.32); line-height: 20px; }
 .f-col h4 {
-  font-size: 11px; font-weight: 600;
+  font-size: 10pt; font-weight: 600;
   text-transform:none; letter-spacing:0;
   color: rgba(255,255,255,0.35); margin-bottom: 16px;
 }
 .f-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.f-links a { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color .2s; }
+.f-links a { font-size: 10pt; color: rgba(255,255,255,0.5); text-decoration: none; transition: color .2s; }
 .f-links a:hover { color: #fff; }
 .footer-btm {
   display: flex; justify-content: space-between; align-items: center;
   border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px;
 }
-.f-copy, .f-parent { font-size: 12px; color: rgba(255,255,255,0.28); }
+.f-copy, .f-parent { font-size: 10pt; color: rgba(255,255,255,0.28); }
 
 /* ============================================================
    AWS / system tiles (shared component)
@@ -654,15 +654,15 @@ section{position:relative}
 .case-img img{width:100%;height:100%;object-fit:cover;opacity:1;display:block;transition:transform .6s,opacity .3s}
 .case-card:hover .case-img img{transform:scale(1.05)}
 .case-info{padding:22px 26px;border-top:1px solid #E6ECF0;display:flex;flex-direction:column;gap:7px;flex-shrink:0}
-.case-tag{font-size:10px;font-weight:700;letter-spacing:0;text-transform:none;color:#0092D7}
+.case-tag{font-size:10pt;font-weight:700;letter-spacing:0;text-transform:none;color:#0092D7}
 .case-name{font-size:17px;font-weight:700;color:#121212}
-.case-go{font-size:13px;font-weight:600;color:#6D777F;display:flex;align-items:center;gap:6px;text-decoration:none;transition:color .2s,gap .2s}
+.case-go{font-size:10pt;font-weight:600;color:#6D777F;display:flex;align-items:center;gap:6px;text-decoration:none;transition:color .2s,gap .2s}
 .case-card:hover .case-go{color:#0092D7;gap:10px}
 .cases-right{display:flex;flex-direction:column;gap:20px}
 .cases-right .case-card{flex:1}
 @media (max-width:900px){.works-inner{padding:0 32px}.cases-grid{grid-template-columns:1fr;min-height:0}.works-title{font-size:34px;line-height:44px}}
 </style>
-<link rel="stylesheet" href="../../bct-system.css?v=pad">
+<link rel="stylesheet" href="../../bct-system.css?v=type10">
 <script src="../../bct-system.js?v=blue" defer></script>
 <style id="bctpage-css">
 /* DataLake — mobile: icon + title pinned top-left, description fills the right */
@@ -709,19 +709,20 @@ section{position:relative}
   .wf-text .sub-t{margin-top:14px}
   /* checklist stays left-aligned so the ticks line up and the lines stay scannable */
   .checklist,.check-item{text-align:left!important}
-  /* Data Ingestion has only two nodes: keep them together instead of spread apart */
-  #workflow .wf-row:first-of-type .wf-diagram{justify-content:center!important;gap:14px!important;align-items:center!important}
-  #workflow .wf-row:first-of-type .sources-cluster{margin:0 0 0 -18px!important;transform:scale(.72) translateY(-16px)!important}
-  #workflow .wf-row:first-of-type .flow-arrow{margin:0 26px 0 0!important}
-  #workflow .wf-row:first-of-type .clu-lbl{bottom:10px!important}
+  /* Data Ingestion has only two nodes: full-size tiles, still inside a 320px screen */
+  #workflow .wf-row:first-of-type .wf-diagram{justify-content:center!important;gap:8px!important;align-items:center!important}
+  #workflow .wf-row:first-of-type .sources-cluster{margin:0!important;transform:translateY(-4px)!important;transform-origin:center}
+  #workflow .wf-row:first-of-type .flow-arrow{width:36px!important;height:12px!important;margin:0!important}
+  #workflow .wf-row:first-of-type .wf-node .tile{width:64px!important;height:64px!important;border-radius:20px!important}
+  #workflow .wf-row:first-of-type .clu-lbl{bottom:4px!important;font-size:10pt!important;line-height:14px!important;font-weight:400}
   /* ETL / workflow diagrams: keep one row, scale everything down to fit full width */
   .wf-diagram{flex-wrap:nowrap!important;height:auto!important;min-height:0!important;gap:6px!important;justify-content:space-between!important;width:100%!important}
   .wf-col{gap:10px!important;flex:0 1 auto!important}
-  .wf-col .col-lbl{font-size:10.5px!important;line-height:14px!important;min-height:28px!important}
+  .wf-col .col-lbl{font-size:10pt!important;line-height:14px!important;min-height:28px!important}
   .wf-node{gap:6px!important}
   .wf-node .tile{width:44px!important;height:44px!important;border-radius:14px!important}
   .wf-node .ic-tile{width:44px!important;height:44px!important}
-  .wf-node .lbl{font-size:11px!important;line-height:14px!important}
+  .wf-node .lbl{font-size:10pt!important;line-height:14px!important}
   .flow-arrow{width:22px!important;height:10px!important}
   .sources-cluster{transform:scale(.72);transform-origin:center}
   /* BI logos row was 402px wide (fixed inline widths) and stretched the whole row */
@@ -737,7 +738,7 @@ section{position:relative}
   .arch-card .tile{position:absolute!important;left:16px!important;top:22px!important;width:58px!important;height:58px!important;margin:0!important}
   .arch-card .tile img{width:58%!important;height:58%!important}
   body .arch-card h3{position:absolute!important;left:6px!important;top:88px!important;width:78px!important;margin:0!important;
-    text-align:center!important;font-size:13px!important;line-height:1.3!important}
+    text-align:center!important;font-size:10pt!important;line-height:1.3!important}
   body .arch-card h3 span{display:block}
   body .arch-card p{position:relative!important;z-index:1!important;margin:0!important;text-align:left!important;color:#17313b!important}
 }
@@ -981,7 +982,7 @@ section{position:relative}
   <div class="wf-row">
     <div class="wf-text reveal">
       <h3 class="step-label">Data Ingestion</h3>
-      <p class="c3">IT teams export data from ERP, MES, POS and consumer sources into the Landing Zone.</p>
+      <p class="c3">IT teams export data from ERP, MES, POS and consumer sources into the Landing&nbsp;Zone.</p>
     </div>
     <div class="wf-diagram reveal d1">
       <div class="sources-cluster">
@@ -1079,7 +1080,7 @@ section{position:relative}
 <section class="bctworks" id="works">
   <div class="bw-inner">
     <div class="bw-head reveal in"><h2>More case studies</h2>
-      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and grow.</p></div>
+      <p class="bw-sub">We design systems and experiences that elevate how people connect, work, and&nbsp;grow.</p></div>
     <div class="bw-grid">
       <a class="bw-card" href="../middle-platform/">
         <img src="uploads/card_platform.webp?v=2" alt="Middle Platform" loading="lazy">
@@ -1160,7 +1161,7 @@ section{position:relative}
     [0,1].forEach(function(){
       row.forEach(function(t){
         if (t === 'src') {
-          html += '<div class="tile glass t-src"><div class="tile-core"><span style="font-size:13px">SRC</span></div></div>';
+          html += '<div class="tile glass t-src"><div class="tile-core"><span style="font-size:10pt">SRC</span></div></div>';
         } else {
           html += '<div class="tile glass t-' + t + '"><div class="tile-core"><img src="' + glyphs[t] + '" alt="" loading="lazy"></div></div>';
         }
