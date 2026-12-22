@@ -7,7 +7,8 @@
 How we work
 
 - 第一個 Insight 改成半透明。
-- 步驟卡片出現後停留一秒，才能繼續往下滑。手機上每一步都會停一秒。
+- 手機上滑到 Insight、Figure out、Prototype、Verify 時，該步驟會在中間停一下再繼續往左滑。
+- 拿掉會把頁面拉回原位的停留，四個步驟滑動時不再卡住、抖動。
 - 藍色標籤維持 BCT Blue。
 
 `9321a92` 套用 12/21 design review

@@ -1447,7 +1447,6 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
   };
   const cvDots=[...document.querySelectorAll('.cv-dots button')];
   let canvasVisual=null;
-  let canvasSnap=null;
   const syncCanvasFlow = () => {
     canvasFrame = 0;
     const target=clamp((72-canvasStart.getBoundingClientRect().top)/Math.max(1,canvasStart.offsetHeight-canvasSize.introHeight));
@@ -1471,18 +1470,19 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
     const directions=[[-1,-1],[-.4,1],[.4,-1],[1,1]];
     const smallCanvas=matchMedia('(max-width:700px)').matches;
     const lastStep=flowObjects.length-1;
-    const rawTravel=Math.min(lastStep,clamp((progress-.5)/.44)*flowObjects.length);
+    /* Mobile cards follow the scroll directly. Each step rests in the centre for a short stretch,
+       then slides on. The page itself is not pulled back, which is what made the four steps jitter. */
+    const rawTravel=Math.min(lastStep,clamp(((smallCanvas?target:progress)-.5)/.44)*flowObjects.length);
     const step=Math.min(lastStep,Math.round(rawTravel));
-    /* Mobile: keep the leftward slide while the page is moving, then rest each step in the centre.
-       The last step stays put and leaves with the section, instead of sliding off into a blank frame. */
-    if(smallCanvas){
-      if(canvasSnap===null||reducedMotion.matches) canvasSnap=step;
-      const snapGoal=(reducedMotion.matches||canvasVisual===target)?step:rawTravel;
-      canvasSnap+=(snapGoal-canvasSnap)*(canvasVisual===target?.28:1);
-      if(Math.abs(snapGoal-canvasSnap)<.002) canvasSnap=snapGoal;
-      if(canvasSnap!==snapGoal&&!canvasFrame) canvasFrame=requestAnimationFrame(syncCanvasFlow);
-    }
-    const travel=smallCanvas?canvasSnap:clamp((progress-.5)/.44)*flowObjects.length;
+    const dwellTravel=raw=>{
+      const nearest=Math.max(0,Math.min(lastStep,Math.round(raw)));
+      const delta=raw-nearest;
+      const band=.22;
+      if(Math.abs(delta)<=band) return nearest;
+      const t=Math.min(1,(Math.abs(delta)-band)/(.5-band));
+      return nearest+Math.sign(delta)*t*.5;
+    };
+    const travel=smallCanvas?dwellTravel(rawTravel):clamp((progress-.5)/.44)*flowObjects.length;
     flowObjects.forEach((object,index)=>{
       if(smallCanvas){
         const phase=travel-index;
@@ -1503,55 +1503,8 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
     cvDots.forEach((d,j)=>d.classList.toggle('on',j===step));
     canvasMask.style.strokeDashoffset=(reducedMotion.matches||smallCanvas)?0:1-smooth(clamp((progress-.48)/.4));
     if(canvasVisual!==target)canvasFrame=requestAnimationFrame(syncCanvasFlow);
-    if(cardsOnScreen()) armCardHold(smallCanvas?step:0);
   };
   const requestCanvasUpdate = () => {if(!canvasFrame) canvasFrame=requestAnimationFrame(syncCanvasFlow);};
-  /* The step cards stay put for one second before the page can scroll further down. */
-  let cardHoldUntil=0, cardHoldY=0, cardHoldStep=-1;
-  const cardsOnScreen=()=>{
-    const box=canvasStart.getBoundingClientRect();
-    const showing=flowObjects.some(object=>Number(getComputedStyle(object).opacity)>.2);
-    return showing&&box.top<=80&&box.bottom>innerHeight*.45;
-  };
-  const holdingCards=()=>performance.now()<cardHoldUntil;
-  const armCardHold=stepIndex=>{
-    if(!cardsOnScreen()||cardHoldStep===stepIndex) return;
-    cardHoldStep=stepIndex;
-    cardHoldY=scrollY;
-    cardHoldUntil=performance.now()+1000;
-  };
-  const releaseHoldIfScrolledBack=()=>{
-    if(scrollY<cardHoldY-8){ cardHoldStep=-1; cardHoldUntil=0; }
-  };
-  addEventListener('wheel',e=>{
-    if(e.deltaY<=0){ releaseHoldIfScrolledBack(); return; }
-    const small=matchMedia('(max-width:700px)').matches;
-    if(cardsOnScreen()) armCardHold(small?Math.round(canvasSnap||0):0);
-    if(holdingCards()) e.preventDefault();
-  },{passive:false});
-  let touchY=0;
-  addEventListener('touchstart',e=>{ touchY=e.touches[0].clientY; },{passive:true});
-  addEventListener('touchmove',e=>{
-    const dy=touchY-e.touches[0].clientY;
-    if(dy<=0) return;
-    const small=matchMedia('(max-width:700px)').matches;
-    if(cardsOnScreen()) armCardHold(small?Math.round(canvasSnap||0):0);
-    if(holdingCards()) e.preventDefault();
-  },{passive:false});
-  addEventListener('keydown',e=>{
-    if(!['ArrowDown','PageDown',' '].includes(e.key)) return;
-    const small=matchMedia('(max-width:700px)').matches;
-    if(cardsOnScreen()) armCardHold(small?Math.round(canvasSnap||0):0);
-    if(holdingCards()) e.preventDefault();
-  });
-  let lastHoldScroll=scrollY;
-  addEventListener('scroll',()=>{
-    const down=scrollY>lastHoldScroll;
-    lastHoldScroll=scrollY;
-    releaseHoldIfScrolledBack();
-    if(down&&cardsOnScreen()) armCardHold(matchMedia('(max-width:700px)').matches?Math.round(canvasSnap||0):0);
-    if(holdingCards()&&scrollY>cardHoldY) scrollTo(0,cardHoldY);
-  },{passive:true});
   cvDots.forEach((b,i)=>b.addEventListener('click',()=>{
     const p=.5+(i+.5)/flowObjects.length*.44;
     const span=canvasStart.offsetHeight-canvasSize.introHeight;
