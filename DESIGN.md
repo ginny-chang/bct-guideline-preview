@@ -42,7 +42,7 @@ Tints of the palette are allowed. Pink, peach, and red are not brand colours.
 - On Custom Bike the page is `#333333`. Deepsea on that ground is worse, so small blue labels use `#C2F1FF`.
 - The active nav tab, its underline, and the open dropdown item stay BCT Blue. Not the old `#0A7BC4`.
 - Scroll cues such as "Keep scrolling" use Ash `#191D1F`, not Deepsea and not BCT Blue.
-- Header background matches the surface it sits on. Middle Platform header is the hero canvas `#F3F4F6`. It is not a contrasting bar, and content must not show through it.
+- Case-study header background matches the screen behind it, including while scrolling from one section to the next. Content must not show through the header. Middle Platform starts on the hero canvas `#F3F4F6`.
 - Service-card clay colours (`#E8996B`, `#E3C065`, `#9B8ECF`, `#7FB4D9`, `#E493A4`, `#93C07F`) belong to those photographs only.
 
 Homepage and `/life/` tokens:
@@ -138,8 +138,8 @@ Checked against the local preview. Not pushed.
 | --- | --- |
 | Homepage `index.html` | Poppins, Paper, Ash, BCT Blue, menu size, and scroll cue match. Header is Paper. Mobile vertical padding is 16px. |
 | `/life/` | Same tokens and menu size as the homepage. Header is Paper. Scene names match the homepage sentence case. |
-| Middle Platform | Header matches the hero `#F3F4F6`. Logo sits beside the hamburger. Challenge cards are horizontal and show the full sentence. After, Middle platform, and 01–04 are Deepsea. Channels no longer leaves "App" on its own line. |
-| Other case studies on `bct-system.css` | Blue, Paper, and Poppins match the shell. eShipping, DataLake, Account System, and Dynamic Cycling Fit headers are opaque. Nav reads "Case studies" and "Contact us". |
+| Middle Platform | Header follows the screen behind it, starting on the hero `#F3F4F6`. Logo sits beside the hamburger. Challenge cards are horizontal and show the full sentence. After, Middle platform, and 01–04 are Deepsea. Channels no longer leaves "App" on its own line. |
+| Other case studies on `bct-system.css` | Blue, Paper, and Poppins match the shell. Each header background matches the screen behind it. Nav reads "Case studies" and "Contact us". |
 | Drug Review, DCF, FLIR | Own palettes. Leave them. |
 | Design Team | Poppins, Paper `#FAF8F5`, BCT Blue. Tags are sentence case. Mobile menu is 24px. Page art colours are unchanged. |
 | NOVA | Own type stays. Nav blue, dropdown, and Contact button are BCT Blue. |
@@ -151,5 +151,4 @@ Before publishing, compress images so each file stays under 100KB.
 
 Open mismatches, in the order to fix them:
 
-1. Drug Review and FLIR headers are still transparent.
-2. `--bct-ink` is `#1A1A1A`. Homepage ink is Ash `#191D1F`.
+1. `--bct-ink` is `#1A1A1A`. Homepage ink is Ash `#191D1F`.

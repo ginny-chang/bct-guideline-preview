@@ -1470,19 +1470,10 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
     const directions=[[-1,-1],[-.4,1],[.4,-1],[1,1]];
     const smallCanvas=matchMedia('(max-width:700px)').matches;
     const lastStep=flowObjects.length-1;
-    /* Mobile cards follow the scroll directly. Each step rests in the centre for a short stretch,
-       then slides on. The page itself is not pulled back, which is what made the four steps jitter. */
+    /* Mobile cards follow the scroll directly, with no pause on each step. */
     const rawTravel=Math.min(lastStep,clamp(((smallCanvas?target:progress)-.5)/.44)*flowObjects.length);
     const step=Math.min(lastStep,Math.round(rawTravel));
-    const dwellTravel=raw=>{
-      const nearest=Math.max(0,Math.min(lastStep,Math.round(raw)));
-      const delta=raw-nearest;
-      const band=.22;
-      if(Math.abs(delta)<=band) return nearest;
-      const t=Math.min(1,(Math.abs(delta)-band)/(.5-band));
-      return nearest+Math.sign(delta)*t*.5;
-    };
-    const travel=smallCanvas?dwellTravel(rawTravel):clamp((progress-.5)/.44)*flowObjects.length;
+    const travel=smallCanvas?rawTravel:clamp((progress-.5)/.44)*flowObjects.length;
     flowObjects.forEach((object,index)=>{
       if(smallCanvas){
         const phase=travel-index;

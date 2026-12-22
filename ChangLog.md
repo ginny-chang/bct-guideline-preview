@@ -6,10 +6,13 @@
 
 How we work
 
-- 第一個 Insight 改成半透明。
-- 手機上滑到 Insight、Figure out、Prototype、Verify 時，該步驟會在中間停一下再繼續往左滑。
-- 拿掉會把頁面拉回原位的停留，四個步驟滑動時不再卡住、抖動。
+- 第一個 Insight 維持半透明。
+- 拿掉每一步停住的效果。四個步驟跟著滑動往左走，不再停頓。
 - 藍色標籤維持 BCT Blue。
+
+Case study 頁首
+
+- 每個畫面的 Header 背景改成和該畫面的背景色一樣，往回滑時內容不會再從頁首透出來。
 
 `9321a92` 套用 12/21 design review
 
