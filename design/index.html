@@ -1455,7 +1455,12 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
     if(Math.abs(target-canvasVisual)<.0002)canvasVisual=target;
     const progress=canvasVisual;
     const gather = reducedMotion.matches ? 0 : smooth(clamp((progress-.08)/.3));
-    const reveal = smooth(clamp((progress-.3)/.45));
+    const smallCanvas=matchMedia('(max-width:700px)').matches;
+    /* On mobile the steps are already centred while the canvas is still fading in.
+       Finish that fade before Insight rests, so the step is fully opaque. */
+    const reveal = smallCanvas
+      ? (reducedMotion.matches||target>=.5 ? 1 : smooth(clamp((target-.28)/.22)))
+      : smooth(clamp((progress-.3)/.45));
     canvasIntro.style.opacity=1-smooth(clamp((progress-.3)/.2));
     canvasIntro.style.visibility=progress>.52?'hidden':'visible';
     canvasIntro.setAttribute('aria-hidden',String(progress>.52));
@@ -1468,7 +1473,6 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
     canvas.inert=reveal<.92;
     canvas.classList.toggle('cv-on',reveal>=.92);
     const directions=[[-1,-1],[-.4,1],[.4,-1],[1,1]];
-    const smallCanvas=matchMedia('(max-width:700px)').matches;
     const lastStep=flowObjects.length-1;
     /* Mobile cards follow the scroll directly, with no pause on each step. */
     const rawTravel=Math.min(lastStep,clamp(((smallCanvas?target:progress)-.5)/.44)*flowObjects.length);
@@ -1480,7 +1484,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
         const w=canvasSize.introWidth||canvasStartScreen.clientWidth;
         object.style.transform=`translate3d(${-phase*w}px,0,0)`;
         const shown=clamp(1-Math.max(0,Math.abs(phase)-.15)/.85);
-        object.style.opacity=String(index===0?Math.min(shown,.45):shown);
+        object.style.opacity=String(shown);
         object.classList.toggle('st-on',phase>=-.5&&phase<.5);
         object.classList.toggle('st-past',phase>=.5);
         object.style.pointerEvents=phase>=-.45&&phase<.45?'auto':'none';
@@ -1489,7 +1493,7 @@ html[lang="zh-Hant"] .process-heading.kick{font-size:10pt}
       const amount=reducedMotion.matches?Number(reveal>.5):smooth(clamp((reveal-index*.035)/.88));
       const [x,y]=directions[index];
       object.style.transform=`translate(${x*(1-amount)*canvasSize.width*.5}px,${y*(1-amount)*canvasSize.height*.55}px) scale(${.25+amount*.75})`;
-      object.style.opacity=index===0?Math.min(amount,.45):amount;
+      object.style.opacity=amount;
     });
     cvDots.forEach((d,j)=>d.classList.toggle('on',j===step));
     canvasMask.style.strokeDashoffset=(reducedMotion.matches||smallCanvas)?0:1-smooth(clamp((progress-.48)/.4));
