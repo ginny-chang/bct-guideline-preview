@@ -4,12 +4,18 @@
 
 ## 2026-12-22
 
+How we work
+
+- 第一個 Insight 改成半透明。
+- 步驟卡片出現後停留一秒，才能繼續往下滑。手機上每一步都會停一秒。
+- 藍色標籤維持 BCT Blue。
+
 `9321a92` 套用 12/21 design review
 
 - Design Team 手機版：What we do 圖裡的示意字改回原本大小，避免超出框或疊在一起。
 - Design Team 手機版：How we work 仍往左滑，停下來時每一步停在中間；最後的 Verify 留在畫面上。
 - 首頁服務卡在視窗寬度改變後會重新排列，不再偏出白框。
-- 小字對比：Contact 按鈕和目前的導覽維持 BCT Blue。Middle Platform 的 After、Middle platform、01–04，以及 Design Team 藍底標籤改成 Deepsea。Custom Bike 深色底上的小標籤改成 `#C2F1FF`。
+- 小字對比：Contact 按鈕和目前的導覽維持 BCT Blue。Middle Platform 的 After、Middle platform、01–04 改成 Deepsea。Custom Bike 深色底上的小標籤改成 `#C2F1FF`。Design Team 藍色標籤維持 BCT Blue。
 - `/life/` 頁首改成和頁面一樣的 `#FAF8F5`，場景名稱改成 sentence case。
 - 8 個 case study 的導覽改成「Case studies」「Contact us」。
 - eShipping、DataLake、Account System、Dynamic Cycling Fit 的頁首改成不透明。

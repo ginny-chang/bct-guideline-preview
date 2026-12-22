@@ -38,7 +38,7 @@ Tints of the palette are allowed. Pink, peach, and red are not brand colours.
 - Page background is Paper `#FAF8F5`, not pure white and not the old `#F7F4EF`.
 - Cards, chips, and buttons stay white. Do not flood them with Paper.
 - The Contact button and the current nav item stay BCT Blue `#0092D7`. White type on that button stays.
-- A blue label under 24px uses Deepsea `#0042B7` on a light ground, so the text reaches 4.5:1. That includes Middle Platform After, Middle platform, and the 01–04 numbers, and the blue How-we-work tags on Design Team.
+- A blue label under 24px uses Deepsea `#0042B7` on a light ground, so the text reaches 4.5:1. That includes Middle Platform After, Middle platform, and the 01–04 numbers. The blue How-we-work tags on Design Team stay BCT Blue.
 - On Custom Bike the page is `#333333`. Deepsea on that ground is worse, so small blue labels use `#C2F1FF`.
 - The active nav tab, its underline, and the open dropdown item stay BCT Blue. Not the old `#0A7BC4`.
 - Scroll cues such as "Keep scrolling" use Ash `#191D1F`, not Deepsea and not BCT Blue.
