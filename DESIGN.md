@@ -37,11 +37,11 @@ Tints of the palette are allowed. Pink, peach, and red are not brand colours.
 
 - Page background is Paper `#FAF8F5`, not pure white and not the old `#F7F4EF`.
 - Cards, chips, and buttons stay white. Do not flood them with Paper.
-- A blue label uses BCT Blue `#0092D7`. Deepsea is for large fields and gradients, not for swapping a small label that should read as the brand blue. The After pill on Middle Platform is BCT Blue.
-- The active nav tab, its underline, and the open dropdown item are BCT Blue. Not Deepsea, and not the old `#0A7BC4`.
+- The Contact button and the current nav item stay BCT Blue `#0092D7`. White type on that button stays.
+- A blue label under 24px uses Deepsea `#0042B7` on a light ground, so the text reaches 4.5:1. That includes Middle Platform After, Middle platform, and the 01–04 numbers, and the blue How-we-work tags on Design Team.
+- On Custom Bike the page is `#333333`. Deepsea on that ground is worse, so small blue labels use `#C2F1FF`.
+- The active nav tab, its underline, and the open dropdown item stay BCT Blue. Not the old `#0A7BC4`.
 - Scroll cues such as "Keep scrolling" use Ash `#191D1F`, not Deepsea and not BCT Blue.
-- The Contact button stays BCT Blue with white type. Leave it.
-- On a dark page, small labels stay BCT Blue. Deepsea on a dark ground is worse.
 - Header background matches the surface it sits on. Middle Platform header is the hero canvas `#F3F4F6`. It is not a contrasting bar, and content must not show through it.
 - Service-card clay colours (`#E8996B`, `#E3C065`, `#9B8ECF`, `#7FB4D9`, `#E493A4`, `#93C07F`) belong to those photographs only.
 
@@ -63,6 +63,7 @@ English is Poppins. Chinese stays PingFang TC, then Noto Sans TC. No other famil
 Tags are sentence case. Do not set `text-transform: uppercase` on an eyebrow, a pill, a case tag, or a section label. Wide tracking that only existed to space out capitals comes off with the capitals.
 
 Body, headings, and tags on mobile stay at 12px or larger. Anything smaller is listed, not shipped as a size.
+Interface lettering drawn inside a case-study or Design Team illustration is exempt. Those labels scale with the artwork. Do not raise them to 12px if the frame cannot grow with them.
 
 ```css
 font-family: "Poppins", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", sans-serif;
@@ -95,7 +96,7 @@ Case studies that use `body.bct-scale`:
 | h3 | 22px | 600 | 1.3 |
 | h4 to h6 | 18px | 600 | 1.35 |
 | Body, list | 16px (`--bct-body-size`) | 400 | 1.6 |
-| Eyebrow | 12px, uppercase, 2px tracking | 600 | 1 |
+| Eyebrow | 12px, sentence case | 600 | 1 |
 
 Running paragraphs on one page share one size. A hero lede may step up to 20px, once. Eyebrows, pills, and card captions are not body copy.
 
@@ -136,17 +137,19 @@ Checked against the local preview. Not pushed.
 | Page | Result |
 | --- | --- |
 | Homepage `index.html` | Poppins, Paper, Ash, BCT Blue, menu size, and scroll cue match. Header is Paper. Mobile vertical padding is 16px. |
-| `/life/` | Same tokens and menu size as the homepage. Header is still `#FFFFFF` on Paper. |
-| Middle Platform | Header matches the hero `#F3F4F6`. Logo sits beside the hamburger. Challenge cards are horizontal and show the full sentence. After is BCT Blue. Channels no longer leaves "App" on its own line. |
-| Other case studies on `bct-system.css` | Blue, Paper, and Poppins match the shell. Mobile menu is still the larger clamp. Header is still transparent, so content can pass under the logo. Logo position now matches Middle Platform. |
+| `/life/` | Same tokens and menu size as the homepage. Header is Paper. Scene names match the homepage sentence case. |
+| Middle Platform | Header matches the hero `#F3F4F6`. Logo sits beside the hamburger. Challenge cards are horizontal and show the full sentence. After, Middle platform, and 01–04 are Deepsea. Channels no longer leaves "App" on its own line. |
+| Other case studies on `bct-system.css` | Blue, Paper, and Poppins match the shell. eShipping, DataLake, Account System, and Dynamic Cycling Fit headers are opaque. Nav reads "Case studies" and "Contact us". |
 | Drug Review, DCF, FLIR | Own palettes. Leave them. |
 | Design Team | Poppins, Paper `#FAF8F5`, BCT Blue. Tags are sentence case. Mobile menu is 24px. Page art colours are unchanged. |
 | NOVA | Own type stays. Nav blue, dropdown, and Contact button are BCT Blue. |
 | `clay-world-b.html` | Old prototype. Not part of the live shell. |
 
+When an i18n key changes, keep the old key in `i18n.js` as well. After any copy change, bump `?v=` on every page that loads that file.
+
+Before publishing, compress images so each file stays under 100KB.
+
 Open mismatches, in the order to fix them:
 
-1. `/life/` header is still white on a Paper page. Homepage header now matches Paper.
-2. Case-study headers other than Middle Platform are transparent.
-3. Case-study mobile menu now matches the homepage: 24px titles, 16px items.
-4. `--bct-ink` is `#1A1A1A`. Homepage ink is Ash `#191D1F`.
+1. Drug Review and FLIR headers are still transparent.
+2. `--bct-ink` is `#1A1A1A`. Homepage ink is Ash `#191D1F`.

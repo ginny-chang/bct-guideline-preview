@@ -2403,7 +2403,13 @@ if(location.hash){
     void sec.offsetWidth;             /* reflow so the CSS animations restart on replay */
     sec.classList.add("svcin");
   }
-  addEventListener("resize",()=>{ geo=null; });
+  addEventListener("resize",()=>{
+    geo=null;
+    if(expanded===null) return;
+    const on=expanded;
+    expanded=null;
+    apply(on?1:0);
+  });
 
   /* ---------- the gate ----------
      step 0 = statement screen (locked)   step 1 = grid bloomed (locked)   step 2 = released (free scroll)

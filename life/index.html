@@ -149,7 +149,7 @@
 
   /* ---------- nav (z10) ---------- */
   #nav{position:fixed;top:0;left:0;right:0;z-index:10;padding:20px 6vw;
-    background:#fff;transition:transform .35s var(--ease)}
+    background:var(--paper);transition:transform .35s var(--ease)}
   #nav.navhid:not(.menuopen){transform:translateY(-110%)}
   #nav .bar{display:flex;align-items:center;gap:18px;position:relative;z-index:2}
   #nav .logo img{height:32px;display:block}
@@ -910,33 +910,33 @@
 <!-- captions -->
 <div id="hud">
   <div class="caption" data-cap="0">
-    <div class="kick">The Office</div>
+    <div class="kick">The office</div>
     <h2>Welcome to our world</h2>
     <p>This is BCT Taipei. Everything you're about to see was designed, built and shipped by our team. The tour takes a minute.</p>
   </div>
   <div class="caption" data-cap="1">
-    <div class="kick">The Stand-up</div>
+    <div class="kick">The stand-up</div>
     <h2>Aligned every morning</h2>
     <p>Fifteen minutes every morning: visible progress, honest blockers, and no surprises in week twelve.</p>
   </div>
   <div class="caption" data-cap="2">
-    <div class="kick">The Work</div>
+    <div class="kick">The work</div>
     <h2>Projects that ship</h2>
     <p>Every product in this showcase is live in production. The measure we trust most: clients who come back.</p>
   </div>
   <div class="caption" data-cap="3">
-    <div class="kick">The Meeting</div>
+    <div class="kick">The meeting</div>
     <h2>The next seat is yours</h2>
     <p>Bring an idea. Scope, design and delivery get worked out at this table, before a single line of code.</p>
   </div>
   <div class="caption" data-cap="4">
-    <div class="kick">The Pantry</div>
+    <div class="kick">The pantry</div>
     <h2>Good work, good coffee</h2>
     <p>Pour-over, darts and the Taipei skyline. This is where the team recharges between sprints.</p>
   </div>
 
   <div id="finale">
-    <div class="kick">The Team</div>
+    <div class="kick">The team</div>
     <h2>We're BCT Taipei 👋</h2>
     <p>The whole team, in one frame. Tell us about your next product, or come build it with us.</p>
     <p class="scrollmore" data-tc="↓ 繼續往下捲">↓ Keep scrolling</p>
@@ -1165,7 +1165,7 @@ let heroFront=heroVid, heroBack=heroVidB, xfading=false;
 })();
 
 /* dots */
-const DOT_LABELS=["The Office","The Stand-up","The Work","The Meeting","The Pantry","The Team"];
+const DOT_LABELS=["The office","The stand-up","The work","The meeting","The pantry","The team"];
 for(let i=0;i<N;i++){
   const d=document.createElement("button");
   d.setAttribute("aria-label",DOT_LABELS[i]||("scene "+(i+1)));
@@ -2147,7 +2147,13 @@ if(location.hash){
     void sec.offsetWidth;             /* reflow so the CSS animations restart on replay */
     sec.classList.add("svcin");
   }
-  addEventListener("resize",()=>{ geo=null; });
+  addEventListener("resize",()=>{
+    geo=null;
+    if(expanded===null) return;
+    const on=expanded;
+    expanded=null;
+    apply(on?1:0);
+  });
 
   /* ---------- the gate ----------
      step 0 = statement screen (locked)   step 1 = grid bloomed (locked)   step 2 = released (free scroll)
