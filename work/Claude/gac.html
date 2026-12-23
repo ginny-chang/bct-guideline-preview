@@ -20,7 +20,7 @@
   --water:        #C2F1FF;   /* Water */
   --grad-a:       #0092D7;   /* Blue gradient start */
   --grad-b:       #7DDBF5;   /* Blue gradient end   */
-  --royal:        #0092D7;   /* Royal blue blob     */
+  --royal:        #0042B7;   /* Royal blue blob     */
   --royal-2:      #0092D7;
   --white:        #ffffff;
 
@@ -118,7 +118,7 @@ nav#nav.scrolled{border-color:rgba(255,255,255,0.12)}
 .nav-dropdown a.current{color:#FFFFFF}
 .nav-btn{
   display:inline-flex;align-items:center;padding:10px 24px;border-radius:50px;border:none;
-  background:#0092D7;color:#fff;
+  background:linear-gradient(135deg,#0042B7,#0092D7);color:#fff;
   font-family:'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif;font-size:14px;font-weight:700;cursor:pointer;
   box-shadow:0 0 24px rgba(0,146,215,0.35);transition:box-shadow .3s,transform .2s;
 }
@@ -382,7 +382,7 @@ section{position:relative}
    ============================================================ */
 .uikit{
   position:relative;overflow:hidden;height:780px;
-  background:url('uploads/gid/img_uikit_bk.svg') center/cover no-repeat,#0092D7;
+  background:url('uploads/gid/img_uikit_bk.svg') center/cover no-repeat,#0042B7;
 }
 .uikit-inner{position:relative;z-index:2;height:100%;max-width:1452px;margin:0 auto;padding:56px 40px;
   display:flex;align-items:center;justify-content:center}
@@ -643,7 +643,7 @@ footer{
 .cases-right .case-card{flex:1}
 @media (max-width:900px){.works-inner{padding:0 32px}.cases-grid{grid-template-columns:1fr;min-height:0}.works-title{font-size:34px;line-height:44px}}
 </style>
-<link rel="stylesheet" href="../../bct-system.css?v=eyebrow">
+<link rel="stylesheet" href="../../bct-system.css?v=type10">
 <script src="../../bct-system.js?v=headerbg" defer></script>
 <style>
   /* opaque bar so page content cannot show through the logo */
@@ -651,7 +651,6 @@ footer{
   #bctnav.on-dark{background:#0b1220!important}
 </style>
 <style id="bctpage-css">
-.hero .t1 .hb-phone{display:none}
 /* gac — mobile layout (first pass; this page hadn't had one) */
 @media(max-width:768px){
   /* this page's own breakpoints bottom out at a fixed 32px side padding,
@@ -665,7 +664,6 @@ footer{
      naturally and restore the space the markup dropped across the <br>. */
   .hero .t1 br{display:none!important}
   .hero .t1 span::before{content:" "}
-  .hero .t1 .hb-phone{display:none}
   /* the desktop 100-120px section rhythm was never reduced for mobile, so
      every band carried ~2x the vertical air its siblings do at this width */
   .sec2,.sec3,.sec5{padding-top:64px!important;padding-bottom:64px!important}
@@ -676,18 +674,12 @@ footer{
   .uikit-inner{height:auto!important;padding:8px 6vw!important;width:max-content;min-width:100%;justify-content:flex-start!important}
   .uikit-art{width:860px!important;max-width:none!important}
 }
-@media(max-width:640px){
-  body.bct-scale h1.t1{font-size:23px!important;line-height:1.25!important;text-wrap:balance}
-  .hero .t1 .hb-phone{display:inline!important}
-  .hero .t1 .hb-desk{display:none!important}
-  body.bct-scale h2.t2{font-size:26px!important;line-height:1.25!important;text-wrap:balance}
-  .sec5 h2 .ln{display:inline}
-  h3{text-wrap:balance}
-  .sec3 h3{font-size:20px!important;white-space:nowrap}
-}
 @media(max-width:540px){
-  .sec5 h2 .ln{display:inline}
-  body.bct-scale .sec5 h2.t2{font-size:22px!important;text-wrap:pretty}
+  /* 6vw padding makes "Integration:" and "Services" fall alone at 30px.
+     Each line is its own block, and the size tracks the viewport so the
+     longest line, "Integration: Centralizing", stays inside the gutter. */
+  .sec5 h2 .ln{display:block}
+  body.bct-scale .sec5 h2.t2{font-size:min(30px,6.8vw)!important}
 }
 /* eyebrow kickers: the shared bct-system.css rule paints #aaa with equal
    !important, so a page accent override only wins from here (this block
@@ -826,7 +818,7 @@ body .sec-label.center{text-align:center}
          style="--dx:6.74%;--dy:262px;--delay:.85s">
   </div>
 
-  <h1 class="t1 reveal in">Design and Implementation<br class="hb-phone"> of a<br class="hb-desk"> Consumer<br class="hb-phone"> <span class="cyan">Account System</span></h1>
+  <h1 class="t1 reveal in">Design and Implementation of a<br><span class="cyan">Consumer Account System</span></h1>
   <p class="hero-sub reveal in d1">We created a consumer account system that centralizes user data, improves experience, offers multiple logins, and ensures secure integration.</p>
 
   <!-- Browser mockup (empty-slot version) + field slices that fly in from outside to fill it -->
@@ -957,7 +949,7 @@ body .sec-label.center{text-align:center}
   <svg class="beam-field" id="beamField" viewBox="0 0 1440 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <div class="inner">
     <p class="sec-label center reveal">Future-Ready Integration</p>
-    <h2 class="t2 center reveal"><span class="ln">Future-Ready </span><span class="ln">Integration: </span><br class="hb-phone"><span class="ln"><span class="cyan">Centralizing Identity </span></span><br class="hb-phone"><span class="ln"><span class="cyan">Management Across Services</span></span></h2>
+    <h2 class="t2 center reveal"><span class="ln">Future-Ready </span><span class="ln">Integration: <span class="cyan">Centralizing </span></span><span class="ln"><span class="cyan">Identity Management </span></span><span class="ln">Across Services</span></h2>
     <div class="identity reveal d1">
       <div class="id-scene" role="img" aria-label="Centralized identity management diagram shown in 3D">
         <div class="id-stage">
@@ -999,7 +991,7 @@ body .sec-label.center{text-align:center}
               <linearGradient id="idLockBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2F1FF"/><stop offset="1" stop-color="#0092D7"/></linearGradient></defs>
               <path d="M31 56 V40 a19 19 0 0 1 38 0 V56" fill="none" stroke="#7DDBF5" stroke-width="11" stroke-linecap="round"/>
               <path d="M31 56 V40 a19 19 0 0 1 38 0 V56" fill="none" stroke="#b9c8f4" stroke-width="4" stroke-linecap="round"/>
-              <rect x="16" y="54" width="68" height="60" rx="14" fill="#0092D7"/>
+              <rect x="16" y="54" width="68" height="60" rx="14" fill="#0042B7"/>
               <rect x="16" y="52" width="68" height="60" rx="14" fill="url(#idLockBody)"/>
               <rect x="16" y="52" width="68" height="16" rx="8" fill="#ffffff" opacity=".18"/>
               <circle cx="50" cy="78" r="7" fill="#052870"/>
@@ -1023,7 +1015,7 @@ body .sec-label.center{text-align:center}
           <!-- shield (bottom-left) -->
           <div class="id3-shield id3-float" style="animation-delay:-3s">
             <svg viewBox="0 0 120 142" aria-hidden="true"><defs>
-              <linearGradient id="idShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2F1FF"/><stop offset=".55" stop-color="#0092D7"/><stop offset="1" stop-color="#0092D7"/></linearGradient></defs>
+              <linearGradient id="idShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2F1FF"/><stop offset=".55" stop-color="#0092D7"/><stop offset="1" stop-color="#0042B7"/></linearGradient></defs>
               <path d="M62 12 L112 30 V72 C112 106 90 126 62 137 C55 132 48 128 42 122 C64 112 82 94 82 66 V24 Z" fill="#052870"/>
               <path d="M60 10 L110 28 V70 C110 104 88 124 60 135 C32 124 10 104 10 70 V28 Z" fill="url(#idShield)"/>
               <path d="M60 10 L60 135 C32 124 10 104 10 70 V28 Z" fill="#ffffff" opacity=".14"/>
@@ -1178,7 +1170,7 @@ body .sec-label.center{text-align:center}
     {x1:1020, y1:-154, x2:782, y2:341, c:'#0092D7', b:1.7},
     {x1:1619, y1:1094, x2:906, y2:599, c:'#7DDBF5', b:0.45},
     {x1:1619, y1:158,  x2:906, y2:406, c:'#7DDBF5', b:1.3},
-    {x1:-179, y1:782,  x2:534, y2:534, c:'#0092D7', b:2.1}
+    {x1:-179, y1:782,  x2:534, y2:534, c:'#0042B7', b:2.1}
   ];
   var defs = document.createElementNS(NS,'defs');
   svg.appendChild(defs);

@@ -2,41 +2,6 @@
 
 預覽站 [bct-guideline-preview](https://ginny-chang.github.io/bct-guideline-preview/) 的更新紀錄。新的在上面。
 
-## 2026-12-23
-
-服務卡
-
-- 桌機「Let's take it」後面的小卡會在字型載入後重新對準句子裡的位置，不再壓到 from。
-
-藍色
-
-- 畫面上的 Deepsea `#0042B7` 全部改成 BCT Blue `#0092D7`，包含小標、按鈕、CTA 區塊、漸層和色塊。
-
-小標
-
-- 灰色小標從 Charcoal `#3B4144` 改成較淺的 `#5D6673`，包含 The solution 和 Design & UX。
-- Drug Review 的 Design principle 改回 mint，What changed for reviewers 改回 coral。Dynamic Cycling Fit 的 Technology 改回頁面的 lime。
-
-Tablet 768
-
-- Case study 和 Design Team 在 900px 以下改成選單。DataLake 的 Contact us 不再被裁掉。
-- 首頁和 `/life/` 在 1100px 以下改成圖在上、文字在下。故事標題改成一行，不再一個單字一行。
-- Design Team 在 768px 改用手機版 What we do 和 How we work。
-- 首頁「to production」、DataLake「Manufacturer」、eShipping「Efficiency」不再單獨佔一行。
-- Custom Bike 平板和手機的主視覺改成看得到右側價格卡。桌機創新標題加寬，不再讓 Efficient 單獨一行。
-- 手機和桌機上仍會一個單字一行的標題已改過，包含 DataLake、Account System、Middle Platform、FLIR、Dynamic Cycling Fit。
-
-12/22 重測
-
-- 首頁在 768 和 1024 不再橫向溢出。產品圖改由比例決定高度。首頁導覽在 900px 以下改成選單，Contact us 不再被裁掉。
-- Design Team 手機版 How we work：每一步停在畫面中間，滑過一半才換到下一步。停在兩步之間時，標題不會被裁掉。
-- 手機版案例卡的英文說明改成最多三行。
-- `/life/` 場景名稱不再被 CSS 改成全大寫。
-- 首頁產品小標、Design Team 的 UX Research 和 Usability Testing、Middle Platform 的 Middle platform 改成 Deepsea。
-- Drug Review、Middle Platform、Dynamic Cycling Fit 的灰色小標改成 Charcoal。
-- Design Team 手機版 What we do 的 tab 改成 16px，點擊高度至少 44px。標題維持 22px。
-- Design Team 捲動後的頁首改成不透明的 `#FAF8F5`。
-
 ## 2026-12-22
 
 How we work
