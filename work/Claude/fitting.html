@@ -186,7 +186,7 @@
     }
     .feature-num {
       font-size: 10pt; font-weight: 600; letter-spacing:0;
-      text-transform:none; color: #aaa;
+      text-transform:none; color: #5D6673;
       margin-bottom: 18px;
     }
     .sec2-slide h3 {
@@ -299,7 +299,7 @@
     .sec3-eyebrow {
       font-size: 10pt; font-weight: 600;
       letter-spacing:0; text-transform:none;
-      color: #aaa; margin-bottom: 20px;
+      color: #5D6673; margin-bottom: 20px;
     }
     .sec3-title {
       font-size: 36px; font-weight: 700; color: #0a0a12;
@@ -596,7 +596,7 @@
     }
     .reveal.visible { opacity: 1; transform: none; }
   </style>
-<link rel="stylesheet" href="../../bct-system.css?v=type10">
+<link rel="stylesheet" href="../../bct-system.css?v=eyebrow">
 <script src="../../bct-system.js?v=headerbg" defer></script>
 <style>
   /* opaque bar so page content cannot show through the logo */
@@ -612,6 +612,8 @@
 .sec2-slide h3{font-size:36px!important;font-weight:700!important;line-height:1.2!important}
 /* deliver photos: square corners to match the rest of the design language */
 .deliver-img-main,.deliver-img-small,.deliver-img-main img,.deliver-img-small img{border-radius:0!important}
+/* Technology sits on the dark section; the shared grey rule would hide it */
+body .sec4-feature-label{color:var(--accent)!important}
 /* sec4 mockup: cover the wrap's gradient edge (sub-pixel seam showed as a white line) */
 .sec4-ipad-wrap img.ipad-img{height:calc(100% + 2px)!important;width:calc(100% + 2px)!important;margin:-1px!important}
 
@@ -620,7 +622,7 @@
 /* fitting.html — mobile layout fixes (stack / scale / relocate) */
 @media(max-width:768px){
   /* SEC2 body copy calmer */
-  .sec2-slide h3{font-size:30px!important}
+  .sec2-slide h3{font-size:30px!important;text-wrap:balance}
   .sec2-slide p{font-size:16px!important;line-height:1.6!important}
   /* DELIVER: same 6vw gutter as every other section (was stuck at the desktop 80px) */
   .deliver-inner{padding:0 6vw!important}

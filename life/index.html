@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#0092d7; --blue-deep:#0042b7; --ink:#191d1f; --paper:#faf8f5;
+    --blue:#0092d7; --blue-deep:#0092d7; --ink:#191d1f; --paper:#faf8f5;
     --shadow:0 10px 40px rgba(20,40,60,.18);
     --ease:cubic-bezier(.22,.61,.36,1);
   }
@@ -31,12 +31,12 @@
   /* ---------- station stage (z1) ---------- */
   #stage{position:fixed;inset:0;z-index:1;background:var(--paper)}
   /* rounded diorama card: the model sits on the page like an object on a table */
-  .scene{position:absolute;right:6vw;top:50%;width:min(58vw,1040px);aspect-ratio:16/9;
+  .scene{position:absolute;right:6vw;top:50%;width:min(52vw,980px,calc(100vw - min(520px,42vw) - 6vw - 24px));aspect-ratio:16/9;
     transform:translateY(-50%);opacity:0;transition:opacity .9s var(--ease);
     will-change:opacity;border-radius:36px;overflow:hidden}
   /* ONE persistent shadow under the card slot — layers above can swap freely
      without the shadow ever doubling up */
-  #cardshadow{position:absolute;right:6vw;top:50%;width:min(58vw,1040px);aspect-ratio:16/9;
+  #cardshadow{position:absolute;right:6vw;top:50%;width:min(52vw,980px,calc(100vw - min(520px,42vw) - 6vw - 24px));aspect-ratio:16/9;
     transform:translateY(-50%);border-radius:36px;pointer-events:none;
     box-shadow:0 24px 70px rgba(20,40,60,.22);
     opacity:0;transition:opacity .6s var(--ease)}
@@ -58,7 +58,7 @@
   /* ---------- station-to-station connector flights (z3) ----------
      docked permanently on the card box: the flight happens INSIDE the
      rounded diorama card — no expand, no re-shrink */
-  #connwrap{position:fixed;right:6vw;top:50%;width:min(58vw,1040px);aspect-ratio:16/9;
+  #connwrap{position:fixed;right:6vw;top:50%;width:min(52vw,980px,calc(100vw - min(520px,42vw) - 6vw - 24px));aspect-ratio:16/9;
     transform:translateY(-50%);z-index:3;opacity:0;pointer-events:none;background:#e9e4dc;
     border-radius:36px;overflow:hidden;
     transition:opacity .35s var(--ease)}
@@ -67,14 +67,14 @@
 
   /* ---------- captions (z4) ---------- */
   #hud{position:fixed;inset:0;pointer-events:none;z-index:4}
-  .caption{position:absolute;left:0;top:50%;max-width:min(640px,34vw);
+  .caption{position:absolute;left:0;top:50%;width:min(520px,42vw);max-width:min(520px,42vw);
     padding:0 24px 0 6vw;
     opacity:0;transform:translateY(calc(-50% + 22px));
     transition:opacity .55s var(--ease),transform .65s var(--ease)}
   .caption.on{opacity:1;transform:translateY(-50%)}
   .caption .num{font-size:10pt;letter-spacing:.3em;color:#8a93a0;font-weight:600;margin-bottom:10px}
   .caption .kick,#finale .kick{display:inline-block;position:relative;background:var(--blue);color:#fff;
-    font-size:10pt;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+    font-size:10pt;letter-spacing:0;text-transform:none;font-weight:700;
     padding:5px 11px;border-radius:999px;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,146,215,.26);
     opacity:0;transform:translateY(14px) scale(.5);transform-origin:left center}
   .caption .kick::after,#finale .kick::after{content:"";position:absolute;left:13px;bottom:-4px;width:8px;height:8px;
@@ -84,8 +84,8 @@
     55%{opacity:1;transform:translateY(-4px) scale(1.1) rotate(-3.5deg)}78%{transform:translateY(1px) scale(.97) rotate(-3.5deg)}
     100%{opacity:1;transform:rotate(-3.5deg)}}
   @media (prefers-reduced-motion:reduce){.caption .kick,#finale .kick{opacity:1;transform:rotate(-3.5deg);animation:none}}
-  .caption h2{font-size:clamp(30px,4.2vw,52px);line-height:1.1;font-weight:700;color:var(--ink);
-    letter-spacing:-.015em;text-wrap:balance}
+  .caption h2{font-size:clamp(30px,2.2vw,32px);line-height:1.1;font-weight:700;color:var(--ink);
+    letter-spacing:-.015em;text-wrap:nowrap}
   .caption h2 .en{display:block;font-weight:500;font-size:.6em;color:#5d6673;margin-top:8px}
   .caption p{margin-top:16px;font-size:clamp(14.5px,1.4vw,17px);line-height:1.75;color:#414b59;max-width:44ch}
   .caption .chips{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}
@@ -93,14 +93,14 @@
     padding:6px 14px;border-radius:999px;box-shadow:0 3px 12px rgba(20,40,60,.10)}
 
   /* finale card = same left-rail style as the station captions */
-  #finale{position:absolute;left:0;top:50%;max-width:min(640px,34vw);
+  #finale{position:absolute;left:0;top:50%;width:min(520px,42vw);max-width:min(520px,42vw);
     padding:0 24px 0 6vw;
     text-align:left;opacity:0;pointer-events:none;
     transform:translateY(calc(-50% + 22px));
     transition:opacity .55s var(--ease),transform .65s var(--ease)}
   #finale.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
-  #finale h2{font-size:clamp(30px,4.2vw,52px);line-height:1.1;font-weight:700;color:var(--ink);
-    letter-spacing:-.015em;text-wrap:balance}
+  #finale h2{font-size:clamp(30px,2.2vw,32px);line-height:1.1;font-weight:700;color:var(--ink);
+    letter-spacing:-.015em;text-wrap:nowrap}
   #finale p{margin-top:16px;color:#414b59;font-size:clamp(14.5px,1.4vw,17px);line-height:1.75;max-width:44ch}
   #finale .btns{margin-top:20px;display:flex;gap:12px;justify-content:flex-start;flex-wrap:wrap}
   .btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;font-size:15px;
@@ -247,7 +247,7 @@
     text-decoration:none;padding:7px 15px;border-radius:999px;white-space:nowrap;
     transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
   #nav .cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,146,215,.35)}
-  @media(max-width:760px){
+  @media(max-width:900px){
     #nav .menu{display:none}                       /* desktop inline nav hidden */
     #nav .navburger{display:flex}                  /* hamburger shown */
     #navmenu{display:flex}                          /* overlay available */
@@ -271,10 +271,10 @@
     box-shadow:0 4px 16px rgba(20,40,60,.16);opacity:0;pointer-events:none;
     transition:opacity .3s var(--ease),transform .3s var(--ease)}
   #dots button.on::before,#dots button:hover::before{opacity:1;transform:translateX(-50%) translateY(0)}
-  @media(max-width:760px){#dots button::before{display:none}}   /* mobile: no white scene-label tooltip */
+  @media(max-width:900px){#dots button::before{display:none}}   /* tablet and phone: no white scene-label tooltip */
   #skip{display:none !important}  /* hidden for now (per request) — JS hooks stay intact */
   #skip{position:fixed;right:22px;bottom:22px;z-index:10;font-size:10pt;font-weight:700;
-    color:var(--blue-deep);background:rgba(255,255,255,.85);border:1.5px solid rgba(0,66,183,.3);
+    color:var(--blue-deep);background:rgba(255,255,255,.85);border:1.5px solid rgba(0,146,215,.3);
     padding:9px 18px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px)}
   #hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9;
     color:#fff;font-size:10pt;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
@@ -413,6 +413,9 @@
   .ccard .cc-name{font-size:19px;font-weight:700;color:#fff;line-height:1.25}
   .ccard .cc-desc{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.85);
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  @media(max-width:640px){
+    .ccard .cc-desc{-webkit-line-clamp:3}
+  }
   .ccard .cc-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
   .ccard .cc-pills i{font-style:normal;font-size:10pt;font-weight:500;color:#fff;white-space:nowrap;
     border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 12px}
@@ -811,10 +814,28 @@
     .case,.case img,#cult img,.svc .go{transition:none}
   }
   #backstory{position:fixed;left:22px;bottom:22px;z-index:10;display:none;font-size:10pt;font-weight:700;
-    color:var(--blue-deep);background:rgba(255,255,255,.85);border:1.5px solid rgba(0,66,183,.3);
+    color:var(--blue-deep);background:rgba(255,255,255,.85);border:1.5px solid rgba(0,146,215,.3);
     padding:9px 18px;border-radius:999px;cursor:pointer}
   #backstory{display:none!important}   /* removed per request */
   .scrollmore,#finale p.scrollmore{margin-top:18px;font-size:14px;font-weight:700;color:var(--ink)}
+
+  /* stacked story: picture above, copy below, through the small-laptop range */
+  @media (max-width:1100px){
+    .scene{right:max(32px, 6vw);left:max(32px, 6vw);top:var(--story-top,128px);height:var(--story-h,auto);width:auto;aspect-ratio:var(--story-ratio,8/9);transform:none;border-radius:22px}
+    #cardshadow{right:max(32px, 6vw);left:max(32px, 6vw);top:var(--story-top,128px);height:var(--story-h,auto);width:auto;aspect-ratio:var(--story-ratio,8/9);transform:none;border-radius:22px;
+      box-shadow:0 14px 40px rgba(20,40,60,.2)}
+    #connwrap{right:max(32px, 6vw);left:max(32px, 6vw);top:var(--story-top,128px);height:var(--story-h,auto);width:auto;aspect-ratio:var(--story-ratio,8/9);transform:none;border-radius:22px}
+    .caption{left:0;right:0;top:var(--story-copy,calc(128px + (100vw - 2 * max(32px, 6vw)) * 9 / 8 + 24px));bottom:auto;width:auto;max-width:none;
+      padding:0 max(32px, 6vw);transform:translateY(22px)}
+    .caption.on{transform:none}
+    .caption p{max-width:none}
+    #finale{left:0;right:0;top:var(--story-copy,calc(128px + (100vw - 2 * max(32px, 6vw)) * 9 / 8 + 24px));bottom:auto;width:auto;max-width:none;
+      padding:0 max(32px, 6vw);transform:translateY(22px)}
+    #finale.on{transform:none}
+    #finale p{max-width:none}
+    #dots{gap:12px;bottom:14px}
+    .caption h2,#finale h2{font-size:clamp(30px,4.2vw,40px);text-wrap:balance;white-space:normal}
+  }
 
   @media (max-width:640px){
     /* join-us: tiles are small on phones, so shrink the tall rows & tighten the gap
@@ -834,16 +855,17 @@
     #cardshadow{right:6vw;left:6vw;top:8vh;width:auto;aspect-ratio:8/9;transform:none;border-radius:22px;
       box-shadow:0 14px 40px rgba(20,40,60,.2)}
     #connwrap{right:6vw;left:6vw;top:8vh;width:auto;aspect-ratio:8/9;transform:none;border-radius:22px}
-    .caption{left:0;right:0;top:calc(8vh + 99vw + 24px);bottom:auto;max-width:none;
+    .caption{left:0;right:0;top:calc(8vh + 99vw + 24px);bottom:auto;width:auto;max-width:none;
       padding:0 6vw;transform:translateY(22px)}
     .caption.on{transform:none}
     .caption p{max-width:none}
-    #finale{left:0;right:0;top:calc(8vh + 99vw + 24px);bottom:auto;max-width:none;
+    #finale{left:0;right:0;top:calc(8vh + 99vw + 24px);bottom:auto;width:auto;max-width:none;
       padding:0 6vw;transform:translateY(22px)}
     #finale.on{transform:none}
     #finale p{max-width:none}
     #finale .kick{display:none}   /* phones: the "The Team" label crowds the dots — hide it */
     #dots{gap:12px;bottom:14px}
+    .caption h2,#finale h2{font-size:26px;white-space:normal;text-wrap:balance}
     #nav .logo img{height:26px}
     #hero .copyband{padding:210px 6vw 24px}
     #hero h1{font-size:clamp(42px,11.5vw,66px)}   /* "Step inside" — comfortable phone size */
@@ -1176,6 +1198,33 @@ for(let i=0;i<N;i++){
 const dotEls=[...dots.children];
 
 /* ---------- state machine ---------- */
+function fitStory(n){
+  const root=document.documentElement;
+  if(!matchMedia("(max-width:1100px)").matches){
+    ["--story-top","--story-h","--story-ratio","--story-copy"].forEach(k=>root.style.removeProperty(k));
+    return;
+  }
+  const nav=document.getElementById("nav"), dots=document.getElementById("dots");
+  const copy=(n===N-1)?finale:(caps.find(c=>+c.dataset.cap===(n==null?0:n))||caps[0]);
+  if(!nav||!dots||!copy) return;
+  const padMin=32, gap=24;
+  const navH=nav.offsetHeight;
+  const dotsTop=dots.getBoundingClientRect().top-10;
+  const capH=copy.offsetHeight;
+  const side=Math.max(32, innerWidth*0.06);
+  const natural=(innerWidth-2*side)*9/8;
+  const space=dotsTop-navH-gap-capH;
+  let cardH=natural, pad=padMin;
+  if(space-natural>=padMin*2) pad=(space-natural)/2;
+  else cardH=Math.max(160, space-padMin*2);
+  const top=navH+pad;
+  root.style.setProperty("--story-top", top+"px");
+  root.style.setProperty("--story-h", cardH+"px");
+  root.style.setProperty("--story-ratio", "auto");
+  root.style.setProperty("--story-copy", (top+cardH+gap)+"px");
+}
+addEventListener("resize",()=>fitStory(typeof state==="number"&&state>=0?state:0));
+
 function showStation(n,snap){
   scenes.forEach((sc,i)=>{
     if(snap && i===n && !sc.classList.contains("on")){
@@ -1200,6 +1249,7 @@ function showStation(n,snap){
   dots.classList.add("on");
   cardshadow.classList.add("on");
   document.getElementById("skip").style.display=(n===N-1)?"none":"";  /* no skip on the last stop */
+  fitStory(n);
 }
 
 function enterJourney(){           /* hero → fly-through → station 0 */
@@ -2146,6 +2196,28 @@ if(location.hash){
     sec.classList.remove("svcin");
     void sec.offsetWidth;             /* reflow so the CSS animations restart on replay */
     sec.classList.add("svcin");
+    reseatSoon();
+  }
+  /* The first measure can run before Poppins arrives, or while the line is still
+     sliding up. Either one leaves the tiny deck beside the slot, on top of "from". */
+  function reseat(){
+    if(expanded!==false) return;
+    geo=null;
+    measure();
+    geo.forEach((g,i)=>{
+      const ps=g.pile;
+      cards[i].style.transition="none";
+      cards[i].style.transform=`translate(${ps.x}px,${ps.y}px) rotate(${ps.r}deg) scale(${ps.s})`;
+    });
+  }
+  function reseatSoon(){
+    requestAnimationFrame(()=>requestAnimationFrame(reseat));
+  }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(reseatSoon);
+  const slb=line.querySelector(".sl-b");
+  if(slb){
+    slb.addEventListener("transitionend", reseatSoon);
+    new MutationObserver(reseatSoon).observe(slb,{characterData:true,childList:true,subtree:true});
   }
   addEventListener("resize",()=>{
     geo=null;

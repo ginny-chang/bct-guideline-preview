@@ -18,7 +18,7 @@
 /* ---- 1. Tokens (from the homepage) ---- */
 :root{
   --bct-blue:#0092D7;
-  --bct-blue-deep:#0042B7;
+  --bct-blue-deep:#0092D7;
   --bct-ink:#1a1a1a;
   --bct-paper:#faf8f5;
   --bct-muted:#5d6673;
@@ -81,7 +81,7 @@
 #bctnav.on-dark .menu>a,#bctnav.on-dark .droptrig{color:rgba(255,255,255,.82)}
 #bctnav.on-dark .menu>a:hover,#bctnav.on-dark .droptrig:hover{color:#fff}
 #bctnav.on-dark .burger span{background:#fff}
-@media(max-width:760px){
+@media(max-width:900px){
   #bctnav .menu{display:none}
   #bctnav .burger{display:flex}
   #bctnav .bar{justify-content:flex-start}
@@ -128,7 +128,7 @@
 body.bct-dark .langsw button{color:rgba(255,255,255,.55)}
 body.bct-dark .langsw button[aria-current="true"]{color:#fff}
 body.bct-dark .langsw span{color:rgba(255,255,255,.25)}
-@media(max-width:760px){
+@media(max-width:900px){
   #bctnav .langsw-nav{display:none}
   #bctnav .navmenu{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
   #bctnav .langsw-m{justify-content:flex-start;gap:14px;margin:auto 0 0;padding:0;background:none}
@@ -172,7 +172,7 @@ body.bct-scale p,body.bct-scale li{font-size:var(--bct-body-size)!important;line
 /* ---- 5b. Eyebrow labels (source of truth: fitting "Design & UX") ---- */
 body .sec3-eyebrow,body .sec4-feature-label,body .sec-label,body p.sec-label,body .feature-num,body .features .sec-h2{
   font-weight:600!important;letter-spacing:0!important;
-  text-transform:none!important;color:#aaa!important}
+  text-transform:none!important;color:#5D6673!important}
 body .sec3-eyebrow,body .sec4-feature-label,body .sec-label,body p.sec-label,body .feature-num{font-size:10pt!important}
 small{font-size:max(10pt,.83em)}
 
@@ -225,6 +225,9 @@ body.bct-dark .bctworks .bw-grid::-webkit-scrollbar-thumb{background:rgba(255,25
 .bctworks .bw-name{font-size:20px;font-weight:700;color:#fff}
 .bctworks .bw-desc{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.85);margin:0;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:640px){
+  .bctworks .bw-desc{-webkit-line-clamp:3}
+}
 .bctworks .bw-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .bctworks .bw-pills span{font-size:10pt;font-weight:500;color:#fff;white-space:nowrap;
   border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:4px 12px}

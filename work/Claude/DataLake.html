@@ -134,7 +134,7 @@ nav#nav.scrolled { border-color: rgba(255,255,255,0.12); }
 .nav-btn {
   display: inline-flex; align-items: center;
   padding: 10px 24px; border-radius: 50px; border: none;
-  background: linear-gradient(135deg, #0042B7, #0092D7);
+  background: #0092D7;
   color: #fff; font-family:'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif;
   font-size: 14px; font-weight: 700;
   text-decoration: none; cursor: pointer;
@@ -267,7 +267,7 @@ footer {
 }
 .water-circle .wave.w3{
   top:50%;border-radius:44%;
-  background:#0042B7;
+  background:#0092D7;
   animation-duration:11s;
 }
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
@@ -278,6 +278,7 @@ footer {
   font-size:56px;font-weight:700;line-height:68px;
   color:var(--dark);text-align:center;
 }
+.hero-title .hb-phone{display:none}
 
 /* ============================================================
    Soft page background behind Sec2–Sec8
@@ -662,7 +663,7 @@ section{position:relative}
 .cases-right .case-card{flex:1}
 @media (max-width:900px){.works-inner{padding:0 32px}.cases-grid{grid-template-columns:1fr;min-height:0}.works-title{font-size:34px;line-height:44px}}
 </style>
-<link rel="stylesheet" href="../../bct-system.css?v=type10">
+<link rel="stylesheet" href="../../bct-system.css?v=eyebrow">
 <script src="../../bct-system.js?v=headerbg" defer></script>
 <style>
   /* opaque bar so page content cannot show through the logo */
@@ -679,8 +680,14 @@ section{position:relative}
   .voices-inner{padding:48px 6vw!important}
   .works-inner{padding:0 6vw!important}
   .sec4{padding-left:6vw!important;padding-right:6vw!important}
-  .hero-title .hb{display:none}
-  .hero-title{padding:0 6vw!important;font-size:clamp(26px,7vw,30px)!important;line-height:1.18!important;font-weight:700!important}
+  .hero-title .hb{display:inline}
+  .hero-title .hb-phone{display:none}
+  body.bct-scale h1.hero-title{padding:0 6vw!important;font-size:34px!important;line-height:1.18!important;font-weight:700!important}
+  @media(max-width:640px){
+    .hero-title .hb{display:none}
+    .hero-title .hb-phone{display:inline}
+    body.bct-scale h1.hero-title{font-size:26px!important}
+  }
   /* hero: scale the floating icon field + water icon down, pull the title up */
   .hero{height:632px!important}
   .icon-field{top:40px!important;height:452px!important;transform:scale(.78);transform-origin:top center}
@@ -710,6 +717,11 @@ section{position:relative}
   .wf-row{padding:40px 6vw!important}
   /* ---- all section headings centred ---- */
   .sec3 .t2,.workflow-title,.voices h2,.works-title,.step-label,.sec8 h2{text-align:center!important}
+  body.bct-scale h2.t2,body.bct-scale .workflow-title{font-size:26px!important;line-height:1.2!important;text-wrap:balance}
+  .sec8 h2 br{display:none}
+  @media(max-width:640px){
+    body.bct-scale h2.t2,body.bct-scale .workflow-title{font-size:24px!important}
+  }
   .wf-text{text-align:center!important}
   .wf-text .sub-t{margin-top:14px}
   /* checklist stays left-aligned so the ticks line up and the lines stay scannable */
@@ -875,7 +887,7 @@ section{position:relative}
   </div>
 
   <h1 class="hero-title reveal in">
-    Building a <span class="grad-text">Data Lake</span> Solution<br class="hb"> for a Large Bicycle Manufacturer
+    Building a <span class="grad-text">Data Lake</span><br class="hb-phone"> Solution<br class="hb"> for a Large <br class="hb-phone">Bicycle Manufacturer
   </h1>
 </section>
 

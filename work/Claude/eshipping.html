@@ -107,7 +107,7 @@ nav#nav.scrolled { border-color: rgba(255,255,255,0.12); }
 .nav-btn {
   display: inline-flex; align-items: center;
   padding: 10px 24px; border-radius: 50px; border: none;
-  background: linear-gradient(135deg, #0042B7, #0092D7);
+  background: #0092D7;
   color: #fff; font-family:'Poppins', 'PingFang TC', 'Noto Sans TC', sans-serif;
   font-size: 14px; font-weight: 700;
   text-decoration: none; cursor: pointer;
@@ -296,6 +296,9 @@ section { width: 100%; }
   font-size: 40px; font-weight: 700; line-height: 1.3;
   color: var(--dark);
 }
+.challenge-content h2 .hb-tab{display:none}
+.hb-phone{display:none}
+.hero-text h1 .hb2{display:none}
 .challenge-content p {
   font-size: 20px; font-weight: 400; line-height: 1.6;
   color: var(--deep-blue);
@@ -838,7 +841,7 @@ footer {
 .cases-right .case-card{flex:1}
 @media (max-width:900px){.works-inner{padding:0 32px}.cases-grid{grid-template-columns:1fr;min-height:0}.works-title{font-size:34px;line-height:44px}}
 </style>
-<link rel="stylesheet" href="../../bct-system.css?v=type10">
+<link rel="stylesheet" href="../../bct-system.css?v=eyebrow">
 <script src="../../bct-system.js?v=headerbg" defer></script>
 <style>
   /* opaque bar so page content cannot show through the logo */
@@ -876,8 +879,15 @@ footer {
   /* the <br> between "...System" and "Shipment..." forced a line break even
      when there's room for them to share a line - let it wrap naturally and
      restore the space the markup dropped across the removed <br> */
-  .hero-text h1 br{display:none!important}
-  .hero-text h1 span::before{content:" "}
+  .hero-text h1 br{display:block!important}
+  .hero-text h1 .hb2{display:none!important}
+  .hero-text h1 span{display:block}
+  .hero-text h1 span::before{content:none}
+  body.bct-scale .hero-text h1{font-size:34px!important;line-height:1.2!important}
+  @media(max-width:640px){
+    .hero-text h1 .hb2{display:block!important}
+    body.bct-scale .hero-text h1{font-size:24px!important}
+  }
   /* the status pill's text/icon were sized for the desktop dashboard and
      scale 1:1 with its zoom - shrink the source size so it reads smaller
      relative to the box even after zooming, not just clamped to fit it */
@@ -896,6 +906,14 @@ footer {
      - correct regardless of what the parent's box model is doing. */
   .challenge-photo{width:calc(100% + 12vw)!important;max-width:none!important;height:220px!important;margin-left:-6vw!important;margin-right:-6vw!important}
   .challenge-content{padding:0!important;gap:20px!important}
+  .challenge-content h2 .hb-tab{display:inline}
+  @media(max-width:640px){
+    body.bct-scale .challenge-content h2{font-size:24px!important;line-height:1.25!important}
+    .hb-phone{display:inline}
+    .hb-desk{display:none}
+    body.bct-scale h2.app-showcase-title,
+    body.bct-scale h2.sec-title{font-size:22px!important;line-height:1.25!important}
+  }
   .challenge{padding-bottom:56px!important}
 
   /* 3) Seamless: one card, not two - the illustration on top and the step
@@ -1136,7 +1154,7 @@ footer {
     </div>
   </div>
   <div class="hero-text fade-up delay-1">
-    <h1>eShipping Tracking System<br><span>Shipment Management for Efficiency</span></h1>
+    <h1>eShipping Tracking System<br><span>Shipment Management <br class="hb2">for Efficiency</span></h1>
   </div>
 </section>
 
@@ -1147,7 +1165,7 @@ footer {
       <img src="uploads/eshipping/challenge_photo.webp" alt="Shipping containers">
     </div>
     <div class="challenge-content fade-right">
-      <h2>Inefficiencies Cause by the Labor Intensive Processes</h2>
+      <h2>Inefficiencies Cause by the<br class="hb-tab"> Labor Intensive Processes</h2>
       <p>Clients struggled with manually tracking large volumes of shipping documents, which was time-consuming and inefficient. The growing business made the manual approach unsustainable.</p>
     </div>
   </div>
@@ -1156,7 +1174,7 @@ footer {
 <!-- ══ APP SHOWCASE ══ -->
 <section class="app-showcase">
   <div class="app-showcase-inner">
-    <h2 class="app-showcase-title fade-up">Seamless Shipping Information Integration<br>for <span>Effortless Tracking</span></h2>
+    <h2 class="app-showcase-title fade-up">Seamless Shipping <br class="hb-phone">Information Integration <br class="hb-desk">for <span>Effortless Tracking</span></h2>
     <div class="flow-wrap fade-up delay-1">
       <!-- Step navigation -->
       <div class="flow-nav">
@@ -1307,7 +1325,7 @@ footer {
 <!-- ══ SOLUTION ══ -->
 <section class="solution">
   <div class="sec-inner">
-    <h2 class="sec-title fade-up">Leveraging AWS Cloud Technologies to<br>Automate Shipping Management</h2>
+    <h2 class="sec-title fade-up">Leveraging AWS Cloud <br class="hb-phone">Technologies to <br class="hb-desk">Automate <br class="hb-phone">Shipping Management</h2>
     <div class="solution-body">
       <div class="solution-list">
         <div class="sol-item fade-up">
@@ -1349,7 +1367,7 @@ footer {
 <!-- ══ RESULTS ══ -->
 <section class="results">
   <div class="sec-inner">
-    <h2 class="sec-title fade-up">Streamlined Shipment Management and<br>Real-Time Visibility</h2>
+    <h2 class="sec-title fade-up">Streamlined Shipment <br class="hb-phone">Management and <br class="hb-desk"><br class="hb-phone">Real-Time Visibility</h2>
     <div class="results-grid">
 
       <!-- Time-Saving -->
